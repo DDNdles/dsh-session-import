@@ -28,13 +28,6 @@ export const SESSION_IMPORT_CSS = `
   flex-wrap: wrap;
 }
 
-.dsi-cache-meta {
-  font-size: 12px;
-  line-height: 18px;
-  color: var(--dsw-alias-label-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
 .dsi-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -127,8 +120,16 @@ export const SESSION_IMPORT_CSS = `
 }
 
 .dsi-harness-logo--muted {
-  opacity: 0.48;
-  filter: grayscale(0.75);
+  filter: grayscale(1);
+}
+
+.dsi-pill--muted {
+  opacity: 0.45;
+  color: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-secondary));
+}
+
+.dsi-pill--muted:hover {
+  opacity: 0.72;
 }
 
 .dsi-session-harness-tag {
@@ -247,6 +248,54 @@ export const SESSION_IMPORT_CSS = `
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.dsi-ws-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dsi-ws-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.dsi-ws-status--matched {
+  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #16a34a) 88%, var(--dsw-alias-label-primary));
+  background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #16a34a) 9%, transparent);
+}
+
+.dsi-ws-status--matched .dsi-ws-dot {
+  background: var(--dsw-alias-state-success-primary, #16a34a);
+}
+
+.dsi-ws-status--create {
+  color: var(--dsw-alias-label-secondary);
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);
+}
+
+.dsi-ws-status--create .dsi-ws-dot {
+  background: #4d6bfe;
+}
+
+.dsi-ws-status--missing {
+  color: color-mix(in srgb, var(--dsw-alias-state-warning-primary, #d97706) 86%, var(--dsw-alias-label-primary));
+  background: color-mix(in srgb, var(--dsw-alias-state-warning-primary, #d97706) 10%, transparent);
+}
+
+.dsi-ws-status--missing .dsi-ws-dot {
+  background: var(--dsw-alias-state-warning-primary, #d97706);
 }
 
 .dsi-project-path {

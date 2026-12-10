@@ -41,8 +41,11 @@
     "selectGroup": "Seleccionar todas las sesiones de este proyecto",
     "selectedCount": "{count} selec.",
     "wsMatched": "Vinculado",
-    "wsWillCreate": "Se creará",
-    "wsMissing": "Ruta ausente · Alternativo"
+    "wsWillCreate": "Nuevo workspace",
+    "wsMissing": "Ruta ausente",
+    "wsMatchedTip": "Vinculado a un workspace existente de DSH",
+    "wsWillCreateTip": "Creará automáticamente un workspace de DSH al importar",
+    "wsMissingTip": "Carpeta original no encontrada; se usará workspace alternativo"
   },
   "session": {
     "turns": "{count} turnos",
@@ -58,7 +61,7 @@
     "includeToolCallsDesc": "Convierte eventos de herramientas en eventos nativos de DSH.",
     "includeReasoning": "Conservar bloques de razonamiento",
     "includeReasoningDesc": "Mantiene los bloques thinking/reasoning.",
-    "prefixTitle": "Añadir prefijo de origen al título (ej. [Codex])",
+    "prefixTitle": "Añadir prefijo de origen al título",
     "prefixTitleDesc": "Facilita distinguir sesiones migradas en la barra lateral.",
     "skipImported": "Omitir sesiones ya importadas",
     "skipImportedDesc": "Evita duplicados por ID de origen.",

@@ -41,8 +41,11 @@
     "selectGroup": "Alle Sitzungen dieses Projekts auswählen",
     "selectedCount": "{count} ausgewählt",
     "wsMatched": "Verknüpft",
-    "wsWillCreate": "Wird erstellt",
-    "wsMissing": "Pfad fehlt · Fallback"
+    "wsWillCreate": "Neuer Workspace",
+    "wsMissing": "Pfad fehlt",
+    "wsMatchedTip": "Mit vorhandenem DSH-Workspace verknüpft",
+    "wsWillCreateTip": "DSH-Workspace wird beim Import automatisch erstellt",
+    "wsMissingTip": "Ursprungsordner nicht gefunden; Fallback-Workspace wird genutzt"
   },
   "session": {
     "turns": "{count} Runden",
@@ -58,7 +61,7 @@
     "includeToolCallsDesc": "Wandelt Tool-Ereignisse in native DSH-Tool-Ereignisse um.",
     "includeReasoning": "Reasoning-Blöcke behalten",
     "includeReasoningDesc": "Behält Denkprozesse als native DSH-Reasoning-Blöcke bei.",
-    "prefixTitle": "Quellpräfix im Titel (z. B. [Codex])",
+    "prefixTitle": "Quellpräfix im Titel",
     "prefixTitleDesc": "Erleichtert die Unterscheidung in der Seitenleiste.",
     "skipImported": "Bereits importierte überspringen",
     "skipImportedDesc": "Verhindert doppelte Importe anhand der Quell-ID.",

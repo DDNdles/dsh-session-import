@@ -41,8 +41,11 @@
     "selectGroup": "このプロジェクト配下を一括選択/解除",
     "selectedCount": "{count} 件選択",
     "wsMatched": "連携済み",
-    "wsWillCreate": "自動作成予定",
-    "wsMissing": "パス不在・フォールバック"
+    "wsWillCreate": "新規作成",
+    "wsMissing": "パス不在",
+    "wsMatchedTip": "既存の DSH ワークスペースに関連付け済み",
+    "wsWillCreateTip": "移行時に DSH ワークスペースを自動作成します",
+    "wsMissingTip": "元のフォルダが見つからないためフォールバックを使用します"
   },
   "session": {
     "turns": "{count} ターン",
@@ -56,9 +59,9 @@
     "autoCreateWorkspacesDesc": "存在するローカルプロジェクトを移行時に自動で登録します。",
     "includeToolCalls": "ツール呼び出しと結果を保持",
     "includeToolCallsDesc": "元のツール呼び出しを DSH ネイティブイベントへ変換します。",
-    "includeReasoning": "思考プロセス（Reasoning）を保持",
+    "includeReasoning": "思考プロセスを保持",
     "includeReasoningDesc": "thinking / reasoning ブロックを保持します。",
-    "prefixTitle": "タイトルにソース名を付与（例: [Codex]）",
+    "prefixTitle": "タイトルにソース名を付与",
     "prefixTitleDesc": "サイドバーで移行元を見分けやすくします。",
     "skipImported": "移行済みセッションを自動スキップ",
     "skipImportedDesc": "重複インポートを防止します。",

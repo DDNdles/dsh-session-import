@@ -46,18 +46,6 @@ function formatRelativeOrDate(ts: number, locale: string): string {
   }
 }
 
-function formatShortTime(ts: number, locale: string): string {
-  if (!Number.isFinite(ts) || ts <= 0) return '';
-  try {
-    return new Intl.DateTimeFormat(locale || undefined, {
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(new Date(ts));
-  } catch {
-    return new Date(ts).toISOString().slice(11, 16);
-  }
-}
-
 export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translator }) {
   const [snapshot, setSnapshot] = useState<ScanSnapshot | null>(() => cachedClientSnapshot);
   const [loading, setLoading] = useState(() => cachedClientSnapshot === null);
@@ -68,7 +56,6 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
 
   // Filters & controls
   const [activeHarness, setActiveHarness] = useState<'all' | HarnessId>('all');
-  const [showAllHarnesses, setShowAllHarnesses] = useState(false);
   const [query, setQuery] = useState('');
   const [sortOrder, setSortOrder] = useState<SortOrder>('newest');
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -147,14 +134,6 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
     for (const h of harnesses) map.set(h.id, { shortName: h.shortName, accent: h.accent });
     return map;
   }, [harnesses]);
-
-  const visibleHarnesses = useMemo(() => {
-    if (showAllHarnesses) return harnesses;
-    const detected = harnesses.filter((h) => h.detected || h.sessionCount > 0 || h.customPath);
-    return detected.length > 0 ? detected : harnesses;
-  }, [harnesses, showAllHarnesses]);
-
-  const hiddenHarnessCount = Math.max(0, harnesses.length - visibleHarnesses.length);
 
   const filteredProjects = useMemo<ProjectGroupItem[]>(() => {
     if (!snapshot) return [];
@@ -459,28 +438,15 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
             <div className="dsi-section-head">
               <span className="dsi-section-title">{t('harnesses.heading')}</span>
               <div className="dsi-header-actions">
-                {snapshot.scannedAt > 0 && (
-                  <span className="dsi-cache-meta" title={formatRelativeOrDate(snapshot.scannedAt, activeLocale)}>
-                    {snapshot.fromCache
-                      ? t('status.cachedAt', { time: formatShortTime(snapshot.scannedAt, activeLocale) })
-                      : t('status.scannedAt', { time: formatShortTime(snapshot.scannedAt, activeLocale) })}
-                  </span>
-                )}
-                {hiddenHarnessCount > 0 || showAllHarnesses ? (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setShowAllHarnesses((v) => !v)}
-                  >
-                    {showAllHarnesses
-                      ? t('harnesses.showDetectedOnly')
-                      : t('harnesses.showAll', { count: hiddenHarnessCount })}
-                  </Button>
-                ) : null}
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={scanning || importing}
+                  title={
+                    snapshot.scannedAt > 0
+                      ? formatRelativeOrDate(snapshot.scannedAt, activeLocale)
+                      : undefined
+                  }
                   onClick={() => void runScan(true)}
                 >
                   {scanning ? t('actions.scanning') : t('actions.rescan')}
@@ -495,10 +461,11 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
                 {t('harnesses.all')}
                 <span className="dsi-pill-count">{snapshot.totals.sessions}</span>
               </Pill>
-              {visibleHarnesses.map((h) => (
+              {harnesses.map((h) => (
                 <Pill
                   key={h.id}
                   active={activeHarness === h.id}
+                  className={!h.detected ? 'dsi-pill--muted' : undefined}
                   title={h.detectedRoots[0] || h.defaultHint}
                   onClick={() => setActiveHarness(h.id)}
                 >
@@ -590,11 +557,29 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
                                 <Tag tone="info">{t('projects.selectedCount', { count: selectedInProject })}</Tag>
                               )}
                               {project.matchedWorkspaceId ? (
-                                <Tag tone="success">{t('projects.wsMatched')}</Tag>
+                                <span
+                                  className="dsi-ws-status dsi-ws-status--matched"
+                                  title={t('projects.wsMatchedTip')}
+                                >
+                                  <span className="dsi-ws-dot" aria-hidden="true" />
+                                  {t('projects.wsMatched')}
+                                </span>
                               ) : project.cwdExists ? (
-                                <Tag tone="outline">{t('projects.wsWillCreate')}</Tag>
+                                <span
+                                  className="dsi-ws-status dsi-ws-status--create"
+                                  title={t('projects.wsWillCreateTip')}
+                                >
+                                  <span className="dsi-ws-dot" aria-hidden="true" />
+                                  {t('projects.wsWillCreate')}
+                                </span>
                               ) : (
-                                <Tag tone="warning">{t('projects.wsMissing')}</Tag>
+                                <span
+                                  className="dsi-ws-status dsi-ws-status--missing"
+                                  title={t('projects.wsMissingTip')}
+                                >
+                                  <span className="dsi-ws-dot" aria-hidden="true" />
+                                  {t('projects.wsMissing')}
+                                </span>
                               )}
                             </div>
                             {project.cwd && (
@@ -686,10 +671,7 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
             </div>
 
             <div className="dsi-row">
-              <div className="dsi-row-copy">
-                <span className="dsi-row-title">{t('options.autoCreateWorkspaces')}</span>
-                <span className="dsi-row-hint">{t('options.autoCreateWorkspacesDesc')}</span>
-              </div>
+              <span className="dsi-row-title">{t('options.autoCreateWorkspaces')}</span>
               <Switch
                 checked={settings.autoCreateWorkspaces}
                 onChange={(val) => void patchSettings({ autoCreateWorkspaces: val })}
@@ -698,10 +680,7 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
             </div>
 
             <div className="dsi-row dsi-row-border">
-              <div className="dsi-row-copy">
-                <span className="dsi-row-title">{t('options.includeToolCalls')}</span>
-                <span className="dsi-row-hint">{t('options.includeToolCallsDesc')}</span>
-              </div>
+              <span className="dsi-row-title">{t('options.includeToolCalls')}</span>
               <Switch
                 checked={settings.includeToolCalls}
                 onChange={(val) => void patchSettings({ includeToolCalls: val })}
@@ -710,10 +689,7 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
             </div>
 
             <div className="dsi-row dsi-row-border">
-              <div className="dsi-row-copy">
-                <span className="dsi-row-title">{t('options.includeReasoning')}</span>
-                <span className="dsi-row-hint">{t('options.includeReasoningDesc')}</span>
-              </div>
+              <span className="dsi-row-title">{t('options.includeReasoning')}</span>
               <Switch
                 checked={settings.includeReasoning}
                 onChange={(val) => void patchSettings({ includeReasoning: val })}
@@ -722,10 +698,7 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
             </div>
 
             <div className="dsi-row dsi-row-border">
-              <div className="dsi-row-copy">
-                <span className="dsi-row-title">{t('options.prefixTitle')}</span>
-                <span className="dsi-row-hint">{t('options.prefixTitleDesc')}</span>
-              </div>
+              <span className="dsi-row-title">{t('options.prefixTitle')}</span>
               <Switch
                 checked={settings.titlePrefixMode === 'harness'}
                 onChange={(val) => void patchSettings({ titlePrefixMode: val ? 'harness' : 'none' })}
@@ -734,10 +707,7 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
             </div>
 
             <div className="dsi-row dsi-row-border">
-              <div className="dsi-row-copy">
-                <span className="dsi-row-title">{t('options.skipImported')}</span>
-                <span className="dsi-row-hint">{t('options.skipImportedDesc')}</span>
-              </div>
+              <span className="dsi-row-title">{t('options.skipImported')}</span>
               <Switch
                 checked={settings.skipAlreadyImported}
                 onChange={(val) => void patchSettings({ skipAlreadyImported: val })}

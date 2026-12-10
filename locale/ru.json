@@ -41,8 +41,11 @@
     "selectGroup": "Выбрать все сессии этого проекта",
     "selectedCount": "Выбрано: {count}",
     "wsMatched": "Связан",
-    "wsWillCreate": "Создастся авто",
-    "wsMissing": "Путь не найден · Резервный"
+    "wsWillCreate": "Новый workspace",
+    "wsMissing": "Путь не найден",
+    "wsMatchedTip": "Связан с существующим workspace DSH",
+    "wsWillCreateTip": "Автоматически создаст workspace DSH при импорте",
+    "wsMissingTip": "Исходная папка не найдена; будет использован резервный workspace"
   },
   "session": {
     "turns": "{count} ходов",
@@ -56,9 +59,9 @@
     "autoCreateWorkspacesDesc": "Регистрирует существующие локальные папки проектов в DSH.",
     "includeToolCalls": "Сохранять вызовы инструментов и ответы",
     "includeToolCallsDesc": "Преобразует вызовы инструментов в нативные события DSH.",
-    "includeReasoning": "Сохранять размышления (Reasoning)",
+    "includeReasoning": "Сохранять размышления",
     "includeReasoningDesc": "Сохраняет блоки thinking / reasoning.",
-    "prefixTitle": "Добавлять префикс источника (напр. [Codex])",
+    "prefixTitle": "Добавлять префикс источника",
     "prefixTitleDesc": "Упрощает различение перенесенных сессий в боковой панели.",
     "skipImported": "Пропускать уже импортированные",
     "skipImportedDesc": "Защита от дублирования по исходному ID.",

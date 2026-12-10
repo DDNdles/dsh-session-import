@@ -41,8 +41,11 @@
     "selectGroup": "Tout sélectionner dans ce projet",
     "selectedCount": "{count} sél.",
     "wsMatched": "Lié",
-    "wsWillCreate": "Création auto",
-    "wsMissing": "Chemin absent · Secours"
+    "wsWillCreate": "Nouvel espace",
+    "wsMissing": "Chemin absent",
+    "wsMatchedTip": "Lié à un espace de travail DSH existant",
+    "wsWillCreateTip": "Créera automatiquement un espace de travail DSH lors de l’import",
+    "wsMissingTip": "Dossier d’origine introuvable ; utilisera l’espace de secours"
   },
   "session": {
     "turns": "{count} tours",
@@ -58,7 +61,7 @@
     "includeToolCallsDesc": "Convertit les appels d'outils en événements natifs DSH.",
     "includeReasoning": "Conserver le raisonnement",
     "includeReasoningDesc": "Conserve les blocs thinking / reasoning.",
-    "prefixTitle": "Préfixer le titre par la source (ex. [Codex])",
+    "prefixTitle": "Préfixer le titre par la source",
     "prefixTitleDesc": "Facilite l'identification dans la barre latérale.",
     "skipImported": "Ignorer les sessions déjà importées",
     "skipImportedDesc": "Évite les doublons via l'ID source.",

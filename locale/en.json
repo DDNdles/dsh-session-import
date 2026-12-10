@@ -40,9 +40,12 @@
     "heading": "Projects & Sessions ({projects} projects · {sessions} sessions)",
     "selectGroup": "Select or deselect all sessions in this project",
     "selectedCount": "{count} selected",
-    "wsMatched": "Linked Workspace",
-    "wsWillCreate": "Auto-create Workspace",
-    "wsMissing": "Path Missing · Fallback"
+    "wsMatched": "Linked",
+    "wsWillCreate": "New workspace",
+    "wsMissing": "Path missing",
+    "wsMatchedTip": "Linked to an existing DSH workspace",
+    "wsWillCreateTip": "Will auto-create a DSH workspace during import",
+    "wsMissingTip": "Original directory not found; will use fallback workspace"
   },
   "session": {
     "turns": "{count} turns",
@@ -56,9 +59,9 @@
     "autoCreateWorkspacesDesc": "Register existing local project directories as DSH workspaces automatically during import.",
     "includeToolCalls": "Preserve tool calls and outputs",
     "includeToolCallsDesc": "Map source tool_use / function_call events and results into native DSH tool events.",
-    "includeReasoning": "Preserve reasoning / thinking blocks",
+    "includeReasoning": "Preserve reasoning blocks",
     "includeReasoningDesc": "Retain model chain-of-thought blocks as native DSH reasoning blocks.",
-    "prefixTitle": "Prefix titles with source harness (e.g. [Codex])",
+    "prefixTitle": "Prefix titles with source harness",
     "prefixTitleDesc": "Makes imported sessions easy to distinguish in the DSH sidebar.",
     "skipImported": "Skip already imported sessions",
     "skipImportedDesc": "Deduplicate by source session ID; disable to allow importing fresh duplicates.",
