@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Импорт сессий",
+    "description": "Сканер только для чтения и мигратор в стиле ZCode для 14 локальных ИИ-инструментов (Codex, ZCode, Qoder, WorkBuddy, Claude Code, Cursor, OpenCode, Antigravity и др.) в нативные сессии DeepSeek Harness",
+    "detail": "docs/DETAIL.md"
+  },
   "settings": {
     "nav": "Импорт сессий",
     "title": "Миграция сессий и проектов из других Harness",

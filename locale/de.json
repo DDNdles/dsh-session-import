@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Sitzungsimport",
+    "description": "Schreibgeschützter Scanner und ZCode-ähnlicher Migrator für 14 lokale KI-Coding-Harnesses (Codex, ZCode, Qoder, WorkBuddy, Claude Code, Cursor, OpenCode, Antigravity u. a.) in native DSH-Sitzungen",
+    "detail": "docs/DETAIL.md"
+  },
   "settings": {
     "nav": "Sitzungsimport",
     "title": "Harness-Sitzungs- & Projektmigration",

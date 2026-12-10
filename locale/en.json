@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Session Import",
+    "description": "Read-only scanner and ZCode-style migrator for 14 local AI coding harnesses (Codex, ZCode, Qoder, WorkBuddy, Claude Code, Cursor, OpenCode, Antigravity, and more) into native DeepSeek Harness sessions",
+    "detail": "docs/DETAIL.md"
+  },
   "settings": {
     "nav": "Session Import",
     "title": "Cross-Harness Session & Project Migration",

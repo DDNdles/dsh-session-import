@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "Importar sesiones",
+    "description": "Escáner de solo lectura y migrador estilo ZCode para 14 harnesses locales de IA (Codex, ZCode, Qoder, WorkBuddy, Claude Code, Cursor, OpenCode, Antigravity y más) a sesiones nativas de DeepSeek Harness",
+    "detail": "docs/DETAIL.md"
+  },
   "settings": {
     "nav": "Importar sesiones",
     "title": "Migración de sesiones y proyectos entre Harness",

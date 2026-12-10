@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "会话迁移",
+    "description": "只读扫描本机 14 款主流 AI 编码 Harness（Codex、ZCode、Qoder、WorkBuddy、Claude Code、Cursor、OpenCode、Antigravity 等）的历史会话与项目，按项目预览并一键迁移为 DeepSeek Harness 原生会话",
+    "detail": "docs/DETAIL.zh.md"
+  },
   "settings": {
     "nav": "会话迁移",
     "title": "跨 Harness 会话与项目迁移",

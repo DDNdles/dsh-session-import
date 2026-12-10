@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "title": "セッション移行",
+    "description": "ローカルの 14 種類の主要 AI コーディング Harness（Codex、ZCode、Qoder、WorkBuddy、Claude Code、Cursor、OpenCode、Antigravity 等）の履歴とプロジェクトを読み取り専用スキャンし、DSH ネイティブセッションへ移行",
+    "detail": "docs/DETAIL.md"
+  },
   "settings": {
     "nav": "セッション移行",
     "title": "マルチ Harness セッション・プロジェクト移行",

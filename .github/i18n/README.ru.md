@@ -22,7 +22,7 @@
   <img alt="Session Import Preview" src="../../docs/preview.svg" width="100%" />
 </p>
 
-## Установка (`0.1.0`)
+## Установка (`0.1.1`)
 
 ```bash
 git clone https://github.com/DDNdles/dsh-session-import.git
@@ -30,5 +30,5 @@ cd dsh-session-import
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.1.tgz
 ```
