@@ -1,0 +1,110 @@
+{
+  "settings": {
+    "nav": "Session Import",
+    "title": "Cross-Harness Session & Project Migration",
+    "description": "Scan local history and projects from 14 coding harnesses (Codex, ZCode, Qoder, Qoder CN, WorkBuddy Domestic & International, Claude Code, Pi, Hermes, Antigravity, Cursor, OpenCode, Kiro, Kimi Code), preview transcripts, and selectively migrate them into native DeepSeek Harness sessions."
+  },
+  "stats": {
+    "harnesses": "Detected Harnesses",
+    "projects": "Projects Found",
+    "sessions": "Sessions Found",
+    "imported": "Imported"
+  },
+  "harnesses": {
+    "heading": "Local Harness Sources",
+    "all": "All Sources",
+    "showAll": "Show undetected ({count})",
+    "showDetectedOnly": "Detected only"
+  },
+  "toolbar": {
+    "search": "Search projects or sessions",
+    "searchPlaceholder": "Filter by project name, path, title, or model…",
+    "sort": "Sort",
+    "newest": "Newest",
+    "oldest": "Oldest"
+  },
+  "target": {
+    "heading": "Target Workspace Strategy",
+    "auto": "Auto-match by project",
+    "manual": "Single workspace",
+    "autoHint": "Matches existing DSH workspaces by project path, auto-creates missing local project workspaces, or falls back to the selected workspace.",
+    "manualHint": "Imports all selected sessions into the single DSH workspace chosen on the right.",
+    "noWorkspace": "No workspace available"
+  },
+  "projects": {
+    "heading": "Projects & Sessions ({projects} projects · {sessions} sessions)",
+    "selectGroup": "Select or deselect all sessions in this project",
+    "selectedCount": "{count} selected",
+    "wsMatched": "Linked Workspace",
+    "wsWillCreate": "Auto-create Workspace",
+    "wsMissing": "Path Missing · Fallback"
+  },
+  "session": {
+    "turns": "{count} turns",
+    "messages": "{count} msgs",
+    "tools": "{count} tool calls"
+  },
+  "options": {
+    "heading": "Migration Options",
+    "hideImported": "Hide already imported sessions",
+    "autoCreateWorkspaces": "Auto-create DSH workspaces for external projects",
+    "autoCreateWorkspacesDesc": "Register existing local project directories as DSH workspaces automatically during import.",
+    "includeToolCalls": "Preserve tool calls and outputs",
+    "includeToolCallsDesc": "Map source tool_use / function_call events and results into native DSH tool events.",
+    "includeReasoning": "Preserve reasoning / thinking blocks",
+    "includeReasoningDesc": "Retain model chain-of-thought blocks as native DSH reasoning blocks.",
+    "prefixTitle": "Prefix titles with source harness (e.g. [Codex])",
+    "prefixTitleDesc": "Makes imported sessions easy to distinguish in the DSH sidebar.",
+    "skipImported": "Skip already imported sessions",
+    "skipImportedDesc": "Deduplicate by source session ID; disable to allow importing fresh duplicates.",
+    "showAdvanced": "Custom paths & dedup history",
+    "hideAdvanced": "Hide advanced",
+    "customPaths": "Custom Harness Data Directories",
+    "customPathsDesc": "Override default local scan paths for any harness and click Apply to rescan.",
+    "clearHistory": "Clear History"
+  },
+  "actions": {
+    "rescan": "Rescan",
+    "scanning": "Scanning…",
+    "selectUnimported": "Select unimported",
+    "clearSelection": "Clear selection",
+    "addProject": "Add Workspace Only",
+    "preview": "Preview",
+    "importing": "Importing…",
+    "importSelected": "Import Selected ({count})",
+    "applyPath": "Apply",
+    "clearHistory": "Reset Imported Badges",
+    "close": "Close",
+    "selectForImport": "Select for Import"
+  },
+  "importBar": {
+    "selected": "{count} sessions selected",
+    "willCreateWorkspaces": "Will auto-create {count} new DSH project workspaces",
+    "readyHint": "Writes native DSH v4 session logs and refreshes the sidebar automatically"
+  },
+  "preview": {
+    "title": "Session Preview",
+    "noCwd": "No project directory",
+    "toolsUsed": "Tools",
+    "truncated": "Preview truncated; {count} more messages will be migrated on import."
+  },
+  "status": {
+    "scanning": "Scanning local history across 14 coding harnesses…",
+    "imported": "Imported"
+  },
+  "empty": {
+    "noneDetected": "No external harness sessions were found in default paths. Configure custom directories under Advanced below.",
+    "noMatches": "No projects or sessions match the current filters."
+  },
+  "feedback": {
+    "importDone": "Migration complete: {imported} imported, {workspaces} workspaces created, {skipped} skipped, {failed} failed.",
+    "projectCreated": "Registered {count} external project(s) as DSH workspaces.",
+    "historyCleared": "Cleared {count} import history record(s)."
+  },
+  "errors": {
+    "scan": "Failed to scan local harnesses",
+    "save": "Failed to save settings",
+    "import": "Failed to import sessions",
+    "preview": "Failed to load session preview"
+  }
+}

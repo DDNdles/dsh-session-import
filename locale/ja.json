@@ -1,0 +1,110 @@
+{
+  "settings": {
+    "nav": "セッション移行",
+    "title": "マルチ Harness セッション・プロジェクト移行",
+    "description": "ローカルの主要 14 種 AI コーディング Harness（Codex、ZCode、Qoder、Qoder CN、WorkBuddy 国内/海外版、Claude Code、Pi、Hermes、Antigravity、Cursor、OpenCode、Kiro、Kimi Code）の履歴とプロジェクトをスキャンし、選択して DeepSeek Harness へネイティブ移行します。"
+  },
+  "stats": {
+    "harnesses": "検出ツール",
+    "projects": "プロジェクト",
+    "sessions": "セッション",
+    "imported": "移行済み"
+  },
+  "harnesses": {
+    "heading": "ローカル Harness ソース",
+    "all": "すべて",
+    "showAll": "未検出を表示 ({count})",
+    "showDetectedOnly": "検出済みのみ"
+  },
+  "toolbar": {
+    "search": "プロジェクト・セッション検索",
+    "searchPlaceholder": "プロジェクト名・パス・タイトル・モデルで絞り込み…",
+    "sort": "並び替え",
+    "newest": "新しい順",
+    "oldest": "古い順"
+  },
+  "target": {
+    "heading": "移行先ワークスペース",
+    "auto": "元プロジェクトで自動一致",
+    "manual": "単一ワークスペース指定",
+    "autoHint": "同一パスの DSH ワークスペースへ関連付け、未登録のローカルプロジェクトは自動作成します。",
+    "manualHint": "選択したすべてのセッションを右側のワークスペースへ移行します。",
+    "noWorkspace": "ワークスペースなし"
+  },
+  "projects": {
+    "heading": "プロジェクト一覧（{projects} プロジェクト · {sessions} セッション）",
+    "selectGroup": "このプロジェクト配下を一括選択/解除",
+    "selectedCount": "{count} 件選択",
+    "wsMatched": "連携済み",
+    "wsWillCreate": "自動作成予定",
+    "wsMissing": "パス不在・フォールバック"
+  },
+  "session": {
+    "turns": "{count} ターン",
+    "messages": "{count} 件",
+    "tools": "ツール {count} 回"
+  },
+  "options": {
+    "heading": "移行オプション",
+    "hideImported": "移行済みセッションを非表示",
+    "autoCreateWorkspaces": "外部プロジェクトを DSH ワークスペースとして自動作成",
+    "autoCreateWorkspacesDesc": "存在するローカルプロジェクトを移行時に自動で登録します。",
+    "includeToolCalls": "ツール呼び出しと結果を保持",
+    "includeToolCallsDesc": "元のツール呼び出しを DSH ネイティブイベントへ変換します。",
+    "includeReasoning": "思考プロセス（Reasoning）を保持",
+    "includeReasoningDesc": "thinking / reasoning ブロックを保持します。",
+    "prefixTitle": "タイトルにソース名を付与（例: [Codex]）",
+    "prefixTitleDesc": "サイドバーで移行元を見分けやすくします。",
+    "skipImported": "移行済みセッションを自動スキップ",
+    "skipImportedDesc": "重複インポートを防止します。",
+    "showAdvanced": "詳細パス・重複履歴",
+    "hideAdvanced": "詳細を閉じる",
+    "customPaths": "カスタムデータディレクトリ",
+    "customPathsDesc": "既定以外の保存場所を指定して再スキャンできます。",
+    "clearHistory": "履歴をクリア"
+  },
+  "actions": {
+    "rescan": "再スキャン",
+    "scanning": "スキャン中…",
+    "selectUnimported": "未移行を全選択",
+    "clearSelection": "選択解除",
+    "addProject": "ワークスペース追加",
+    "preview": "プレビュー",
+    "importing": "移行中…",
+    "importSelected": "選択を移行 ({count})",
+    "applyPath": "適用",
+    "clearHistory": "移行済みマークをリセット",
+    "close": "閉じる",
+    "selectForImport": "移行対象に追加"
+  },
+  "importBar": {
+    "selected": "{count} 件のセッションを選択中",
+    "willCreateWorkspaces": "{count} 件の新しいワークスペースを自動作成します",
+    "readyHint": "ネイティブ DSH v4 ログとして保存しサイドバーを自動更新します"
+  },
+  "preview": {
+    "title": "セッションプレビュー",
+    "noCwd": "プロジェクトパスなし",
+    "toolsUsed": "ツール",
+    "truncated": "残り {count} 件のメッセージも移行時に完全インポートされます。"
+  },
+  "status": {
+    "scanning": "ローカルの 14 種 Harness をスキャン中…",
+    "imported": "移行済み"
+  },
+  "empty": {
+    "noneDetected": "既定パスでセッションが見つかりませんでした。詳細設定からパスを指定してください。",
+    "noMatches": "条件に一致するプロジェクトまたはセッションがありません。"
+  },
+  "feedback": {
+    "importDone": "移行完了：成功 {imported} 件、新規ワークスペース {workspaces} 件、スキップ {skipped} 件、失敗 {failed} 件。",
+    "projectCreated": "{count} 件のプロジェクトをワークスペースとして登録しました。",
+    "historyCleared": "{count} 件の重複記録をクリアしました。"
+  },
+  "errors": {
+    "scan": "スキャンに失敗しました",
+    "save": "設定の保存に失敗しました",
+    "import": "移行に失敗しました",
+    "preview": "プレビューの読み込みに失敗しました"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "settings": {
+    "nav": "Import de sessions",
+    "title": "Migration multi-Harness des sessions et projets",
+    "description": "Analyse l'historique local et les projets de 14 harnesses (Codex, ZCode, Qoder, Qoder CN, WorkBuddy, Claude Code, Pi, Hermes, Antigravity, Cursor, OpenCode, Kiro, Kimi Code) pour les migrer sélectivement vers DeepSeek Harness."
+  },
+  "stats": {
+    "harnesses": "Détectés",
+    "projects": "Projets",
+    "sessions": "Sessions",
+    "imported": "Importées"
+  },
+  "harnesses": {
+    "heading": "Sources locales",
+    "all": "Toutes",
+    "showAll": "Afficher non détectés ({count})",
+    "showDetectedOnly": "Détectés uniquement"
+  },
+  "toolbar": {
+    "search": "Rechercher projets ou sessions",
+    "searchPlaceholder": "Filtrer par projet, chemin, titre ou modèle…",
+    "sort": "Trier",
+    "newest": "Plus récentes",
+    "oldest": "Plus anciennes"
+  },
+  "target": {
+    "heading": "Stratégie d'espace de travail",
+    "auto": "Associer par projet",
+    "manual": "Espace unique",
+    "autoHint": "Associe les espaces existants par chemin ou crée les espaces locaux manquants.",
+    "manualHint": "Importe toutes les sessions sélectionnées dans l'espace choisi.",
+    "noWorkspace": "Aucun espace disponible"
+  },
+  "projects": {
+    "heading": "Projets & sessions ({projects} projets · {sessions} sessions)",
+    "selectGroup": "Tout sélectionner dans ce projet",
+    "selectedCount": "{count} sél.",
+    "wsMatched": "Lié",
+    "wsWillCreate": "Création auto",
+    "wsMissing": "Chemin absent · Secours"
+  },
+  "session": {
+    "turns": "{count} tours",
+    "messages": "{count} msgs",
+    "tools": "{count} appels d'outils"
+  },
+  "options": {
+    "heading": "Options de migration",
+    "hideImported": "Masquer les sessions déjà importées",
+    "autoCreateWorkspaces": "Créer automatiquement les espaces de travail DSH",
+    "autoCreateWorkspacesDesc": "Enregistre les dossiers de projets locaux existants dans DSH.",
+    "includeToolCalls": "Conserver les appels d'outils et résultats",
+    "includeToolCallsDesc": "Convertit les appels d'outils en événements natifs DSH.",
+    "includeReasoning": "Conserver le raisonnement",
+    "includeReasoningDesc": "Conserve les blocs thinking / reasoning.",
+    "prefixTitle": "Préfixer le titre par la source (ex. [Codex])",
+    "prefixTitleDesc": "Facilite l'identification dans la barre latérale.",
+    "skipImported": "Ignorer les sessions déjà importées",
+    "skipImportedDesc": "Évite les doublons via l'ID source.",
+    "showAdvanced": "Chemins personnalisés & historique",
+    "hideAdvanced": "Masquer avancé",
+    "customPaths": "Répertoires de données personnalisés",
+    "customPathsDesc": "Remplacer les chemins par défaut pour chaque harness.",
+    "clearHistory": "Effacer l'historique"
+  },
+  "actions": {
+    "rescan": "Réanalyser",
+    "scanning": "Analyse…",
+    "selectUnimported": "Sélectionner non importées",
+    "clearSelection": "Tout désélectionner",
+    "addProject": "Ajouter l'espace",
+    "preview": "Aperçu",
+    "importing": "Importation…",
+    "importSelected": "Importer la sélection ({count})",
+    "applyPath": "Appliquer",
+    "clearHistory": "Réinitialiser les badges",
+    "close": "Fermer",
+    "selectForImport": "Sélectionner"
+  },
+  "importBar": {
+    "selected": "{count} sessions sélectionnées",
+    "willCreateWorkspaces": "{count} nouveaux espaces DSH seront créés",
+    "readyHint": "Écrit des journaux DSH v4 natifs et rafraîchit la barre latérale"
+  },
+  "preview": {
+    "title": "Aperçu de la session",
+    "noCwd": "Aucun dossier projet",
+    "toolsUsed": "Outils",
+    "truncated": "Aperçu tronqué ; {count} messages supplémentaires seront migrés."
+  },
+  "status": {
+    "scanning": "Analyse de l'historique local de 14 harnesses…",
+    "imported": "Importée"
+  },
+  "empty": {
+    "noneDetected": "Aucune session détectée dans les chemins par défaut.",
+    "noMatches": "Aucun projet ou session ne correspond."
+  },
+  "feedback": {
+    "importDone": "Terminé : {imported} importées, {workspaces} espaces créés, {skipped} ignorées, {failed} échouées.",
+    "projectCreated": "{count} projet(s) enregistrés comme espaces DSH.",
+    "historyCleared": "{count} enregistrement(s) supprimés."
+  },
+  "errors": {
+    "scan": "Échec de l'analyse",
+    "save": "Échec de l'enregistrement",
+    "import": "Échec de l'importation",
+    "preview": "Échec du chargement de l'aperçu"
+  }
+}

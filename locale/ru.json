@@ -1,0 +1,110 @@
+{
+  "settings": {
+    "nav": "Импорт сессий",
+    "title": "Миграция сессий и проектов из других Harness",
+    "description": "Сканирует локальную историю и проекты 14 AI-инструментов (Codex, ZCode, Qoder, Qoder CN, WorkBuddy, Claude Code, Pi, Hermes, Antigravity, Cursor, OpenCode, Kiro, Kimi Code) и выборочно переносит их в нативные сессии DeepSeek Harness."
+  },
+  "stats": {
+    "harnesses": "Найдено Harness",
+    "projects": "Проекты",
+    "sessions": "Сессии",
+    "imported": "Импортировано"
+  },
+  "harnesses": {
+    "heading": "Локальные источники",
+    "all": "Все источники",
+    "showAll": "Показать не найденные ({count})",
+    "showDetectedOnly": "Только найденные"
+  },
+  "toolbar": {
+    "search": "Поиск проектов и сессий",
+    "searchPlaceholder": "Фильтр по проекту, пути, заголовку или модели…",
+    "sort": "Сортировка",
+    "newest": "Сначала новые",
+    "oldest": "Сначала старые"
+  },
+  "target": {
+    "heading": "Целевой workspace",
+    "auto": "Авто по проекту",
+    "manual": "Один workspace",
+    "autoHint": "Связывает с существующим workspace по пути или автоматически создает новый для локального проекта.",
+    "manualHint": "Импортирует все выбранные сессии в указанный справа workspace.",
+    "noWorkspace": "Нет доступных workspace"
+  },
+  "projects": {
+    "heading": "Проекты и сессии ({projects} проектов · {sessions} сессий)",
+    "selectGroup": "Выбрать все сессии этого проекта",
+    "selectedCount": "Выбрано: {count}",
+    "wsMatched": "Связан",
+    "wsWillCreate": "Создастся авто",
+    "wsMissing": "Путь не найден · Резервный"
+  },
+  "session": {
+    "turns": "{count} ходов",
+    "messages": "{count} сообщ.",
+    "tools": "{count} вызовов"
+  },
+  "options": {
+    "heading": "Параметры миграции",
+    "hideImported": "Скрыть уже импортированные",
+    "autoCreateWorkspaces": "Автоматически создавать workspace для проектов",
+    "autoCreateWorkspacesDesc": "Регистрирует существующие локальные папки проектов в DSH.",
+    "includeToolCalls": "Сохранять вызовы инструментов и ответы",
+    "includeToolCallsDesc": "Преобразует вызовы инструментов в нативные события DSH.",
+    "includeReasoning": "Сохранять размышления (Reasoning)",
+    "includeReasoningDesc": "Сохраняет блоки thinking / reasoning.",
+    "prefixTitle": "Добавлять префикс источника (напр. [Codex])",
+    "prefixTitleDesc": "Упрощает различение перенесенных сессий в боковой панели.",
+    "skipImported": "Пропускать уже импортированные",
+    "skipImportedDesc": "Защита от дублирования по исходному ID.",
+    "showAdvanced": "Свои пути и история",
+    "hideAdvanced": "Скрыть доп. настройки",
+    "customPaths": "Пользовательские пути к данным",
+    "customPathsDesc": "Переопределите стандартные пути сканирования.",
+    "clearHistory": "Очистить историю"
+  },
+  "actions": {
+    "rescan": "Пересканировать",
+    "scanning": "Сканирование…",
+    "selectUnimported": "Выбрать новые",
+    "clearSelection": "Сбросить выбор",
+    "addProject": "Добавить workspace",
+    "preview": "Предпросмотр",
+    "importing": "Импорт…",
+    "importSelected": "Импортировать ({count})",
+    "applyPath": "Применить",
+    "clearHistory": "Сбросить метки импорта",
+    "close": "Закрыть",
+    "selectForImport": "Выбрать для импорта"
+  },
+  "importBar": {
+    "selected": "Выбрано сессий: {count}",
+    "willCreateWorkspaces": "Будет создано новых workspace: {count}",
+    "readyHint": "Записывает нативные логи DSH v4 и обновляет боковую панель"
+  },
+  "preview": {
+    "title": "Предпросмотр сессии",
+    "noCwd": "Путь проекта отсутствует",
+    "toolsUsed": "Инструменты",
+    "truncated": "Предпросмотр сокращен; еще {count} сообщений будут полностью перенесены."
+  },
+  "status": {
+    "scanning": "Сканирование 14 локальных Harness…",
+    "imported": "Импортировано"
+  },
+  "empty": {
+    "noneDetected": "В стандартных путях сессии не найдены.",
+    "noMatches": "Нет проектов или сессий по заданным фильтрам."
+  },
+  "feedback": {
+    "importDone": "Готово: импортировано {imported}, создано workspace: {workspaces}, пропущено: {skipped}, ошибок: {failed}.",
+    "projectCreated": "Добавлено проектов как workspace: {count}.",
+    "historyCleared": "Очищено записей истории: {count}."
+  },
+  "errors": {
+    "scan": "Ошибка сканирования",
+    "save": "Ошибка сохранения настроек",
+    "import": "Ошибка импорта сессий",
+    "preview": "Ошибка загрузки предпросмотра"
+  }
+}

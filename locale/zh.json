@@ -1,0 +1,110 @@
+{
+  "settings": {
+    "nav": "会话迁移",
+    "title": "跨 Harness 会话与项目迁移",
+    "description": "自动扫描本机 14 款主流 AI 编码 Harness（Codex、ZCode、Qoder、Qoder CN、WorkBuddy 国内/海外版、Claude Code、Pi、Hermes、Antigravity、Cursor、OpenCode、Kiro、Kimi Code）的历史会话与项目目录，按需预览并无损迁移为 DeepSeek Harness 原生会话。"
+  },
+  "stats": {
+    "harnesses": "已检测到工具",
+    "projects": "发现项目",
+    "sessions": "可迁移会话",
+    "imported": "已迁移记录"
+  },
+  "harnesses": {
+    "heading": "本机 Harness 来源",
+    "all": "全部来源",
+    "showAll": "展开未检测到 ({count})",
+    "showDetectedOnly": "仅显示已检测到"
+  },
+  "toolbar": {
+    "search": "搜索项目或会话",
+    "searchPlaceholder": "按项目名、路径、会话标题或模型筛选…",
+    "sort": "排序",
+    "newest": "最新优先",
+    "oldest": "最早优先"
+  },
+  "target": {
+    "heading": "目标工作区策略",
+    "auto": "按原项目自动匹配",
+    "manual": "指定目标工作区",
+    "autoHint": "优先关联同路径 DSH 工作区；若原项目目录存在且未注册，将自动创建工作区，否则回退到右侧工作区。",
+    "manualHint": "将所有选中的会话统一导入到右侧选定的 DSH 工作区中。",
+    "noWorkspace": "暂无可用工作区"
+  },
+  "projects": {
+    "heading": "项目与会话列表（{projects} 个项目 · {sessions} 条会话）",
+    "selectGroup": "全选或取消此项目下全部会话",
+    "selectedCount": "已选 {count}",
+    "wsMatched": "已关联 DSH 工作区",
+    "wsWillCreate": "将自动创建工作区",
+    "wsMissing": "原目录不存在 · 使用回退工作区"
+  },
+  "session": {
+    "turns": "{count} 轮对话",
+    "messages": "{count} 条消息",
+    "tools": "{count} 次工具调用"
+  },
+  "options": {
+    "heading": "迁移选项",
+    "hideImported": "隐藏已导入会话",
+    "autoCreateWorkspaces": "自动迁移外部项目为 DSH 工作区",
+    "autoCreateWorkspacesDesc": "当原项目路径存在于本机但尚未加入 DSH 时，自动创建并注册工作区。",
+    "includeToolCalls": "保留工具调用与执行结果",
+    "includeToolCallsDesc": "将原 Harness 的 tool_use / function_call 与输出映射为 DSH 原生工具事件。",
+    "includeReasoning": "保留模型思考过程（Reasoning）",
+    "includeReasoningDesc": "将原会话中的 thinking / reasoning 块保留为 DSH 原生思考内容。",
+    "prefixTitle": "标题附加来源前缀（如 [Codex]）",
+    "prefixTitleDesc": "便于在 DSH 侧边栏中区分不同 Harness 迁移过来的历史会话。",
+    "skipImported": "自动跳过已导入会话（防重复）",
+    "skipImportedDesc": "根据来源会话 ID 去重；关闭后允许将同一会话再次导入为新副本。",
+    "showAdvanced": "高级路径与去重记录",
+    "hideAdvanced": "收起高级设置",
+    "customPaths": "自定义扫描目录（覆盖默认路径）",
+    "customPathsDesc": "如将某工具的数据目录放在非默认位置，可在此指定绝对路径并点击应用。",
+    "clearHistory": "清空去重记录"
+  },
+  "actions": {
+    "rescan": "重新扫描",
+    "scanning": "扫描中…",
+    "selectUnimported": "全选未导入",
+    "clearSelection": "清空选择",
+    "addProject": "仅添加为工作区",
+    "preview": "预览",
+    "importing": "正在导入…",
+    "importSelected": "迁移所选会话 ({count})",
+    "applyPath": "应用",
+    "clearHistory": "重置已导入标记",
+    "close": "关闭",
+    "selectForImport": "勾选此会话"
+  },
+  "importBar": {
+    "selected": "已选择 {count} 条会话",
+    "willCreateWorkspaces": "导入时将自动新建 {count} 个 DSH 项目工作区",
+    "readyHint": "迁移完成后自动写入原生 DSH v4 日志并刷新侧边栏"
+  },
+  "preview": {
+    "title": "会话预览",
+    "noCwd": "无原项目路径",
+    "toolsUsed": "调用工具",
+    "truncated": "预览已截断，还有 {count} 条消息将在导入时完整迁移。"
+  },
+  "status": {
+    "scanning": "正在扫描本机 14 款主流 Harness 的历史记录…",
+    "imported": "已导入"
+  },
+  "empty": {
+    "noneDetected": "未在默认路径发现外部 Harness 会话，可在下方「高级设置」中指定自定义数据目录。",
+    "noMatches": "当前筛选条件下没有匹配的项目或会话。"
+  },
+  "feedback": {
+    "importDone": "迁移完成：成功 {imported} 条，新建工作区 {workspaces} 个，跳过 {skipped} 条，失败 {failed} 条。",
+    "projectCreated": "已将 {count} 个外部项目注册为 DSH 工作区。",
+    "historyCleared": "已清除 {count} 条导入去重记录。"
+  },
+  "errors": {
+    "scan": "扫描本机 Harness 失败",
+    "save": "保存设置失败",
+    "import": "会话迁移失败",
+    "preview": "加载会话预览失败"
+  }
+}

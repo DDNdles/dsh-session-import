@@ -1,0 +1,110 @@
+{
+  "settings": {
+    "nav": "Importar sessões",
+    "title": "Migração de sessões e projetos entre Harness",
+    "description": "Escaneia históricos locais e projetos de 14 harnesses (Codex, ZCode, Qoder, Qoder CN, WorkBuddy, Claude Code, Pi, Hermes, Antigravity, Cursor, OpenCode, Kiro, Kimi Code) e migra seletivamente para sessões nativas do DeepSeek Harness."
+  },
+  "stats": {
+    "harnesses": "Detectados",
+    "projects": "Projetos",
+    "sessions": "Sessões",
+    "imported": "Importadas"
+  },
+  "harnesses": {
+    "heading": "Fontes locais",
+    "all": "Todas",
+    "showAll": "Mostrar não detectados ({count})",
+    "showDetectedOnly": "Somente detectados"
+  },
+  "toolbar": {
+    "search": "Pesquisar projetos ou sessões",
+    "searchPlaceholder": "Filtrar por projeto, caminho, título ou modelo…",
+    "sort": "Ordenar",
+    "newest": "Mais recentes",
+    "oldest": "Mais antigas"
+  },
+  "target": {
+    "heading": "Estratégia de workspace",
+    "auto": "Corresponder por projeto",
+    "manual": "Workspace único",
+    "autoHint": "Associa workspaces existentes pelo caminho ou cria os faltantes automaticamente.",
+    "manualHint": "Importa todas as sessões selecionadas para o workspace escolhido.",
+    "noWorkspace": "Nenhum workspace disponível"
+  },
+  "projects": {
+    "heading": "Projetos e sessões ({projects} projetos · {sessions} sessões)",
+    "selectGroup": "Selecionar todas as sessões deste projeto",
+    "selectedCount": "{count} selec.",
+    "wsMatched": "Vinculado",
+    "wsWillCreate": "Criar auto",
+    "wsMissing": "Caminho ausente · Alternativo"
+  },
+  "session": {
+    "turns": "{count} turnos",
+    "messages": "{count} msgs",
+    "tools": "{count} ferramentas"
+  },
+  "options": {
+    "heading": "Opções de migração",
+    "hideImported": "Ocultar sessões já importadas",
+    "autoCreateWorkspaces": "Criar workspaces DSH automaticamente",
+    "autoCreateWorkspacesDesc": "Registra pastas de projetos locais existentes como workspaces DSH.",
+    "includeToolCalls": "Preservar chamadas de ferramentas e resultados",
+    "includeToolCallsDesc": "Converte chamadas de ferramentas em eventos nativos do DSH.",
+    "includeReasoning": "Preservar blocos de raciocínio",
+    "includeReasoningDesc": "Mantém blocos thinking / reasoning.",
+    "prefixTitle": "Adicionar prefixo da fonte ao título (ex.: [Codex])",
+    "prefixTitleDesc": "Facilita distinguir sessões importadas na barra lateral.",
+    "skipImported": "Ignorar sessões já importadas",
+    "skipImportedDesc": "Evita duplicatas pelo ID de origem.",
+    "showAdvanced": "Caminhos personalizados e histórico",
+    "hideAdvanced": "Ocultar avançado",
+    "customPaths": "Diretórios de dados personalizados",
+    "customPathsDesc": "Substituir caminhos padrão para qualquer harness.",
+    "clearHistory": "Limpar histórico"
+  },
+  "actions": {
+    "rescan": "Reescanear",
+    "scanning": "Escaneando…",
+    "selectUnimported": "Selecionar não importadas",
+    "clearSelection": "Limpar seleção",
+    "addProject": "Adicionar workspace",
+    "preview": "Visualizar",
+    "importing": "Importando…",
+    "importSelected": "Importar selecionadas ({count})",
+    "applyPath": "Aplicar",
+    "clearHistory": "Redefinir marcas",
+    "close": "Fechar",
+    "selectForImport": "Selecionar para importar"
+  },
+  "importBar": {
+    "selected": "{count} sessões selecionadas",
+    "willCreateWorkspaces": "Serão criados {count} novos workspaces DSH",
+    "readyHint": "Grava logs nativos DSH v4 e atualiza a barra lateral"
+  },
+  "preview": {
+    "title": "Visualização da sessão",
+    "noCwd": "Sem diretório de projeto",
+    "toolsUsed": "Ferramentas",
+    "truncated": "Visualização truncada; mais {count} mensagens serão migradas."
+  },
+  "status": {
+    "scanning": "Escaneando histórico local de 14 harnesses…",
+    "imported": "Importada"
+  },
+  "empty": {
+    "noneDetected": "Nenhuma sessão externa encontrada nos caminhos padrão.",
+    "noMatches": "Nenhum projeto ou sessão corresponde aos filtros."
+  },
+  "feedback": {
+    "importDone": "Concluído: {imported} importadas, {workspaces} workspaces criados, {skipped} ignoradas, {failed} falhas.",
+    "projectCreated": "{count} projeto(s) registrados como workspaces DSH.",
+    "historyCleared": "{count} registro(s) removidos."
+  },
+  "errors": {
+    "scan": "Falha ao escanear",
+    "save": "Falha ao salvar",
+    "import": "Falha ao importar",
+    "preview": "Falha ao carregar visualização"
+  }
+}

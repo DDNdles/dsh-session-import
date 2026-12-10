@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 340" width="1040" height="340" fill="none">
+  <rect x="0.5" y="0.5" width="1039" height="339" rx="16" fill="#F7F6F2" stroke="#E3E1DA"/>
+  <clipPath id="hero_en_clip"><rect x="0.5" y="0.5" width="1039" height="339" rx="16"/></clipPath>
+  <g clip-path="url(#hero_en_clip)" stroke="#E8E6DE" stroke-width="1.2">
+    <circle cx="1040" cy="340" r="72"/>
+    <circle cx="1040" cy="340" r="118"/>
+    <circle cx="1040" cy="340" r="164" stroke-dasharray="2 6" stroke-linecap="round"/>
+  </g>
+  <rect x="56" y="48" width="8" height="8" rx="1.5" fill="#1F5FC9"/>
+  <text x="74" y="56" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#6B6F76">DEEPSEEK HARNESS · PLUGIN · V0.1.0</text>
+  <rect x="56" y="78" width="54" height="54" rx="12" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="1.2"/>
+  <g transform="translate(67,89)" stroke="#1F5FC9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 21v3a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3v-3"/>
+    <polyline points="10 14 16 20 22 14"/>
+    <line x1="16" y1="4" x2="16" y2="20"/>
+  </g>
+  <text x="128" y="119" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8" fill="#15181E">dsh-session-import</text>
+  <text x="56" y="168" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="21" font-weight="600" fill="#2B2F36">Multi-Harness Session &amp; Project Migration</text>
+  <text x="56" y="198" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" fill="#5D6470">Automatically discover local history &amp; workspaces from 14 coding harnesses,</text>
+  <text x="56" y="220" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="14" fill="#5D6470">preview transcripts, and selectively migrate into native DSH v4 sessions.</text>
+  <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="12" font-weight="500">
+    <rect x="56" y="256" width="126" height="30" rx="8" fill="#FFFFFF" stroke="#DFDDD5"/>
+    <circle cx="72" cy="271" r="4" fill="#1F5FC9"/>
+    <text x="84" y="275" fill="#1E293B">14 Harnesses</text>
+    <rect x="192" y="256" width="142" height="30" rx="8" fill="#FFFFFF" stroke="#DFDDD5"/>
+    <circle cx="208" cy="271" r="4" fill="#10B981"/>
+    <text x="220" y="275" fill="#1E293B">Native v4 Logs</text>
+    <rect x="344" y="256" width="152" height="30" rx="8" fill="#FFFFFF" stroke="#DFDDD5"/>
+    <circle cx="360" cy="271" r="4" fill="#6366F1"/>
+    <text x="372" y="275" fill="#1E293B">Auto Workspaces</text>
+  </g>
+  <rect x="562" y="42" width="422" height="256" rx="14" fill="#FFFFFF" stroke="#DFDDD5" stroke-width="1.2"/>
+  <text x="582" y="68" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="12" font-weight="600" fill="#1E293B">14 Local Harnesses → Native DSH Sessions &amp; Projects</text>
+  <line x1="562" y1="80" x2="984" y2="80" stroke="#ECEAE2"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,sans-serif" font-size="10.5" font-weight="600">
+    <rect x="580" y="94" width="76" height="22" rx="6" fill="#ECFDF5" stroke="#A7F3D0"/><text x="618" y="109" text-anchor="middle" fill="#047857">Codex</text>
+    <rect x="664" y="94" width="74" height="22" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/><text x="701" y="109" text-anchor="middle" fill="#1D4ED8">ZCode</text>
+    <rect x="746" y="94" width="96" height="22" rx="6" fill="#FFF7ED" stroke="#FED7AA"/><text x="794" y="109" text-anchor="middle" fill="#C2410C">Claude Code</text>
+    <rect x="850" y="94" width="114" height="22" rx="6" fill="#EEF2FF" stroke="#C7D2FE"/><text x="907" y="109" text-anchor="middle" fill="#4338CA">Qoder / CN</text>
+
+    <rect x="580" y="124" width="122" height="22" rx="6" fill="#F0F9FF" stroke="#BAE6FD"/><text x="641" y="139" text-anchor="middle" fill="#0369A1">WorkBuddy / Intl</text>
+    <rect x="710" y="124" width="94" height="22" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/><text x="757" y="139" text-anchor="middle" fill="#1D4ED8">Antigravity</text>
+    <rect x="812" y="124" width="70" height="22" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/><text x="847" y="139" text-anchor="middle" fill="#1E293B">Cursor</text>
+    <rect x="890" y="124" width="74" height="22" rx="6" fill="#F0FDFA" stroke="#99F6E4"/><text x="927" y="139" text-anchor="middle" fill="#0F766E">OpenCode</text>
+
+    <rect x="580" y="154" width="52" height="22" rx="6" fill="#F5F3FF" stroke="#DDD6FE"/><text x="606" y="169" text-anchor="middle" fill="#6D28D9">Pi</text>
+    <rect x="640" y="154" width="76" height="22" rx="6" fill="#FFFBEB" stroke="#FDE68A"/><text x="678" y="169" text-anchor="middle" fill="#B45309">Hermes</text>
+    <rect x="724" y="154" width="66" height="22" rx="6" fill="#F5F3FF" stroke="#DDD6FE"/><text x="757" y="169" text-anchor="middle" fill="#6D28D9">Kiro</text>
+    <rect x="798" y="154" width="92" height="22" rx="6" fill="#FDF2F8" stroke="#FBCFE8"/><text x="844" y="169" text-anchor="middle" fill="#BE185D">Kimi Code</text>
+    <rect x="898" y="154" width="66" height="22" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/><text x="931" y="169" text-anchor="middle" fill="#475569">Read-only</text>
+  </g>
+  <path d="M773 184V208" stroke="#1F5FC9" stroke-width="2" stroke-dasharray="3 3"/>
+  <path d="M767 204L773 211L779 204" stroke="#1F5FC9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="580" y="218" width="384" height="64" rx="10" fill="#F4F8FF" stroke="#BFD5FA" stroke-width="1.2"/>
+  <circle cx="602" cy="240" r="6" fill="#1F5FC9"/>
+  <text x="616" y="244" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="12.5" font-weight="600" fill="#1E3A8A">DeepSeek Harness · Native v4 Sessions</text>
+  <text x="616" y="266" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="11.5" fill="#475569">Turns · Reasoning · Tool Calls · Dedup · Resume Instantly</text>
+</svg>
