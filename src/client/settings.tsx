@@ -561,7 +561,6 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
                                   className="dsi-ws-status dsi-ws-status--matched"
                                   title={t('projects.wsMatchedTip')}
                                 >
-                                  <span className="dsi-ws-dot" aria-hidden="true" />
                                   {t('projects.wsMatched')}
                                 </span>
                               ) : project.cwdExists ? (
@@ -569,7 +568,6 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
                                   className="dsi-ws-status dsi-ws-status--create"
                                   title={t('projects.wsWillCreateTip')}
                                 >
-                                  <span className="dsi-ws-dot" aria-hidden="true" />
                                   {t('projects.wsWillCreate')}
                                 </span>
                               ) : (
@@ -577,7 +575,6 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
                                   className="dsi-ws-status dsi-ws-status--missing"
                                   title={t('projects.wsMissingTip')}
                                 >
-                                  <span className="dsi-ws-dot" aria-hidden="true" />
                                   {t('projects.wsMissing')}
                                 </span>
                               )}

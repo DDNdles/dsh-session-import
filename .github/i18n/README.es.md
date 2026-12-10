@@ -22,7 +22,7 @@ Plugin de **migración local de sesiones y proyectos multi-Harness** para **Deep
   <img alt="Session Import Preview" src="../../docs/preview.svg" width="100%" />
 </p>
 
-## Instalación (`0.1.4`)
+## Instalación (`0.1.5`)
 
 ```bash
 git clone https://github.com/DDNdles/dsh-session-import.git
@@ -30,5 +30,5 @@ cd dsh-session-import
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.5.tgz
 ```

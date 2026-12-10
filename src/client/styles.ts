@@ -253,7 +253,6 @@ export const SESSION_IMPORT_CSS = `
 .dsi-ws-status {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   padding: 1px 7px;
   border-radius: 5px;
   font-size: 11px;
@@ -264,38 +263,15 @@ export const SESSION_IMPORT_CSS = `
   flex-shrink: 0;
 }
 
-.dsi-ws-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  flex-shrink: 0;
-}
-
-.dsi-ws-status--matched {
-  color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #16a34a) 88%, var(--dsw-alias-label-primary));
-  background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #16a34a) 9%, transparent);
-}
-
-.dsi-ws-status--matched .dsi-ws-dot {
-  background: var(--dsw-alias-state-success-primary, #16a34a);
-}
-
 .dsi-ws-status--create {
-  color: var(--dsw-alias-label-secondary);
-  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);
+  background: var(--dsw-alias-label-primary);
+  color: var(--dsw-alias-bg-page, var(--dsw-alias-bg-module-platform, #ffffff));
 }
 
-.dsi-ws-status--create .dsi-ws-dot {
-  background: #4d6bfe;
-}
-
+.dsi-ws-status--matched,
 .dsi-ws-status--missing {
-  color: color-mix(in srgb, var(--dsw-alias-state-warning-primary, #d97706) 86%, var(--dsw-alias-label-primary));
-  background: color-mix(in srgb, var(--dsw-alias-state-warning-primary, #d97706) 10%, transparent);
-}
-
-.dsi-ws-status--missing .dsi-ws-dot {
-  background: var(--dsw-alias-state-warning-primary, #d97706);
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);
+  color: var(--dsw-alias-label-secondary);
 }
 
 .dsi-project-path {

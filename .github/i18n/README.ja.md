@@ -28,7 +28,7 @@
 - **プロジェクト単位の選択＆ワークスペース自動作成**：元プロジェクトパスで既存の DSH ワークスペースを自動一致し、未登録のローカルディレクトリは自動作成可能。
 - **ネイティブ DSH v4 検証**：書き込み前に DSH の `Session.create()` で検証し、思考ブロック（`reasoning`）とツール呼び出し履歴を忠実に保持。
 
-## インストール（`0.1.4`）
+## インストール（`0.1.5`）
 
 ```bash
 git clone https://github.com/DDNdles/dsh-session-import.git
@@ -36,5 +36,5 @@ cd dsh-session-import
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.4.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.5.tgz
 ```
