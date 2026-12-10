@@ -261,16 +261,15 @@ export const SESSION_IMPORT_CSS = `
   letter-spacing: 0.01em;
   white-space: nowrap;
   flex-shrink: 0;
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);
 }
 
 .dsi-ws-status--create {
-  background: var(--dsw-alias-label-primary);
-  color: var(--dsw-alias-bg-page, var(--dsw-alias-bg-module-platform, #ffffff));
+  color: var(--dsw-alias-label-primary);
 }
 
 .dsi-ws-status--matched,
 .dsi-ws-status--missing {
-  background: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);
   color: var(--dsw-alias-label-secondary);
 }
 
