@@ -95,7 +95,9 @@
   },
   "status": {
     "scanning": "Scanne lokale Verläufe aus 14 Harnesses…",
-    "imported": "Importiert"
+    "imported": "Importiert",
+    "cachedAt": "Zwischengespeichert · {time}",
+    "scannedAt": "Gescannt {time}"
   },
   "empty": {
     "noneDetected": "Keine externen Sitzungen in Standardpfaden gefunden.",

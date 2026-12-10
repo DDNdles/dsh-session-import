@@ -95,7 +95,9 @@
   },
   "status": {
     "scanning": "ローカルの 14 種 Harness をスキャン中…",
-    "imported": "移行済み"
+    "imported": "移行済み",
+    "cachedAt": "キャッシュ · {time}",
+    "scannedAt": "更新 {time}"
   },
   "empty": {
     "noneDetected": "既定パスでセッションが見つかりませんでした。詳細設定からパスを指定してください。",

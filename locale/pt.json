@@ -95,7 +95,9 @@
   },
   "status": {
     "scanning": "Escaneando histórico local de 14 harnesses…",
-    "imported": "Importada"
+    "imported": "Importada",
+    "cachedAt": "Em cache · {time}",
+    "scannedAt": "Verificado {time}"
   },
   "empty": {
     "noneDetected": "Nenhuma sessão externa encontrada nos caminhos padrão.",

@@ -95,7 +95,9 @@
   },
   "status": {
     "scanning": "Сканирование 14 локальных Harness…",
-    "imported": "Импортировано"
+    "imported": "Импортировано",
+    "cachedAt": "Кэш · {time}",
+    "scannedAt": "Обновлено {time}"
   },
   "empty": {
     "noneDetected": "В стандартных путях сессии не найдены.",

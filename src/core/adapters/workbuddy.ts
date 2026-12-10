@@ -39,6 +39,7 @@ function createWorkBuddyAdapter(variant: 'workbuddy' | 'workbuddy-intl'): Harnes
       }
       candidates.push(
         path.join(ctx.homeDir, '.workbuddy-ai'),
+        path.join(getRoamingAppData(ctx), 'WorkBuddy AI'),
         path.join(getRoamingAppData(ctx), 'WorkBuddy International'),
         path.join(getRoamingAppData(ctx), 'WorkBuddy Global'),
       );
@@ -52,7 +53,6 @@ function createWorkBuddyAdapter(variant: 'workbuddy' | 'workbuddy-intl'): Harnes
       candidates.push(
         path.join(ctx.homeDir, '.workbuddy'),
         path.join(ctx.homeDir, '.codebuddy'),
-        path.join(getRoamingAppData(ctx), 'WorkBuddy AI'),
         path.join(getRoamingAppData(ctx), 'WorkBuddy'),
       );
     }

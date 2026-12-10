@@ -58,7 +58,11 @@ export class SessionImportRpcService extends TypertRemoteService {
           const rawHarnesses = Array.isArray(payload['harnesses']) ? payload['harnesses'] : undefined;
           const harnesses = rawHarnesses
             ?.filter((h): h is HarnessId => typeof h === 'string' && HARNESS_SET.has(h));
-          return await this.service.scan(harnesses && harnesses.length > 0 ? { harnesses } : undefined);
+          const force = payload['force'] === true;
+          return await this.service.scan({
+            ...(harnesses && harnesses.length > 0 ? { harnesses } : {}),
+            ...(force ? { force: true } : {}),
+          });
         }
         case 'previewSession': {
           const harnessId = typeof payload['harnessId'] === 'string' ? payload['harnessId'] : '';

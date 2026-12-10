@@ -16,13 +16,13 @@
 </p>
 </div>
 
-Plugin de **migração local de sessões e projetos multi-Harness** para **DeepSeek Harness (DSH)** (inspirado no ZCode). Escaneia em modo somente leitura **14 harnesses** (Codex, ZCode, Qoder, Qoder CN, WorkBuddy, WorkBuddy International, Claude Code, Pi, Hermes, Antigravity, Cursor, OpenCode, Kiro e Kimi Code) em **Configurações → Importar sessões**, com pré-visualização e conversão validada para sessões nativas DSH v4.
+Plugin de **migração local de sessões e projetos multi-Harness** para **DeepSeek Harness (DSH)** (inspirado no ZCode). Escaneia em modo somente leitura **14 harnesses** (Codex, ZCode, Qoder, Qoder CN, WorkBuddy, WorkBuddy AI, Claude Code, Pi, Hermes, Antigravity, Cursor, OpenCode, Kiro e Kimi Code) em **Configurações → Importar sessões**, com pré-visualização e conversão validada para sessões nativas DSH v4.
 
 <p align="center">
   <img alt="Session Import Preview" src="../../docs/preview.svg" width="100%" />
 </p>
 
-## Instalação (`0.1.1`)
+## Instalação (`0.1.2`)
 
 ```bash
 git clone https://github.com/DDNdles/dsh-session-import.git
@@ -30,5 +30,5 @@ cd dsh-session-import
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.2.tgz
 ```

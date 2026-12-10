@@ -95,7 +95,9 @@
   },
   "status": {
     "scanning": "Analyse de l'historique local de 14 harnesses…",
-    "imported": "Importée"
+    "imported": "Importée",
+    "cachedAt": "En cache · {time}",
+    "scannedAt": "Analysé {time}"
   },
   "empty": {
     "noneDetected": "Aucune session détectée dans les chemins par défaut.",

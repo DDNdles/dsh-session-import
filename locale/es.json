@@ -95,7 +95,9 @@
   },
   "status": {
     "scanning": "Escaneando historial local de 14 harnesses…",
-    "imported": "Importada"
+    "imported": "Importada",
+    "cachedAt": "En caché · {time}",
+    "scannedAt": "Escaneado {time}"
   },
   "empty": {
     "noneDetected": "No se encontraron sesiones en las rutas por defecto.",

@@ -95,7 +95,9 @@
   },
   "status": {
     "scanning": "正在扫描本机 14 款主流 Harness 的历史记录…",
-    "imported": "已导入"
+    "imported": "已导入",
+    "cachedAt": "已缓存 · {time}",
+    "scannedAt": "更新于 {time}"
   },
   "empty": {
     "noneDetected": "未在默认路径发现外部 Harness 会话，可在下方「高级设置」中指定自定义数据目录。",

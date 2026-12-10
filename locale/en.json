@@ -95,7 +95,9 @@
   },
   "status": {
     "scanning": "Scanning local history across 14 coding harnesses…",
-    "imported": "Imported"
+    "imported": "Imported",
+    "cachedAt": "Cached · {time}",
+    "scannedAt": "Scanned {time}"
   },
   "empty": {
     "noneDetected": "No external harness sessions were found in default paths. Configure custom directories under Advanced below.",

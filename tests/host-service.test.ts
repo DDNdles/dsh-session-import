@@ -3,9 +3,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SessionImportService } from '../src/host/service.js';
-import { ImportSettingsStore, ImportStateStore } from '../src/host/storage.js';
+import { ImportSettingsStore, ImportStateStore, ScanCacheStore } from '../src/host/storage.js';
 import type { HostSessionPersistence, HostWorkspace, HostWorkspaceRegistry } from '../src/host/dsh.d.ts';
-import type { SessionEventRecord, SessionHeaderData } from '../src/core/types.js';
+import { HARNESS_METADATA, type SessionEventRecord, type SessionHeaderData } from '../src/core/types.js';
 
 const tempDirs: string[] = [];
 
@@ -170,5 +170,90 @@ describe('SessionImportService end-to-end migration', () => {
     });
     expect(res3.imported).toBe(1);
     expect(res3.outcomes[0]?.title).toBe('[ZCode] Existing Project Chat');
+  });
+
+  it('persists scan cache across instances, avoids repeated disk scans, and refreshes on force: true', async () => {
+    const home = makeTempDir('dsh-si-cache-home-');
+    const dataDir = makeTempDir('dsh-si-cache-data-');
+    const projDir = path.join(home, 'cached-repo');
+    fs.mkdirSync(projDir, { recursive: true });
+
+    const zDir = path.join(home, '.zcode', 'v2', 'sessions', 'hash1');
+    fs.mkdirSync(zDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(zDir, 'c1.json'),
+      JSON.stringify({
+        meta: { taskId: 'c1', title: 'Initial Cached Session', workspacePath: projDir, createdAt: 1796000001000 },
+        messages: [
+          { role: 'user', content: 'Hello cache', timestamp: 1796000001000 },
+          { role: 'assistant', content: 'Cached reply', timestamp: 1796000002000 },
+        ],
+      }),
+    );
+
+    const env = {
+      APPDATA: path.join(home, 'AppData', 'Roaming'),
+      LOCALAPPDATA: path.join(home, 'AppData', 'Local'),
+      XDG_DATA_HOME: path.join(home, '.local', 'share'),
+    };
+    const runtime = createMockRuntime([{ id: 'ws-1', path: projDir, title: 'cached-repo' }]);
+
+    const createService = () =>
+      new SessionImportService({
+        settingsStore: new ImportSettingsStore(dataDir),
+        stateStore: new ImportStateStore(dataDir),
+        scanCacheStore: new ScanCacheStore(dataDir),
+        getPersistence: () => runtime.persistence,
+        getWorkspaceRegistry: () => runtime.registry,
+        adapterContextOverrides: { homeDir: home, platform: 'win32', env },
+      });
+
+    const svc1 = createService();
+    const first = await svc1.scan();
+    expect(first.fromCache).toBe(false);
+    expect(first.totals.sessions).toBe(1);
+
+    // Add a second session on disk AFTER the first scan
+    fs.writeFileSync(
+      path.join(zDir, 'c2.json'),
+      JSON.stringify({
+        meta: { taskId: 'c2', title: 'Added After Cache', workspacePath: projDir, createdAt: 1796000005000 },
+        messages: [
+          { role: 'user', content: 'New prompt', timestamp: 1796000005000 },
+          { role: 'assistant', content: 'New reply', timestamp: 1796000006000 },
+        ],
+      }),
+    );
+
+    // Second scan on same instance hits memory cache (still 1 session, no disk rescan)
+    const second = await svc1.scan();
+    expect(second.fromCache).toBe(true);
+    expect(second.totals.sessions).toBe(1);
+    expect(second.scannedAt).toBe(first.scannedAt);
+
+    // New service instance loads persistent disk cache (still 1 session, no disk rescan)
+    const svc2 = createService();
+    const third = await svc2.scan();
+    expect(third.fromCache).toBe(true);
+    expect(third.totals.sessions).toBe(1);
+
+    // Live import state updates immediately on cached scan without disk rescan
+    const importRes = await svc2.importSelection({
+      items: [{ harnessId: 'zcode', sourceSessionId: 'c1' }],
+    });
+    expect(importRes.imported).toBe(1);
+    const afterImport = await svc2.scan();
+    expect(afterImport.fromCache).toBe(true);
+    expect(afterImport.totals.imported).toBe(1);
+
+    // Explicit force: true performs a fresh disk scan and picks up c2
+    const forced = await svc2.scan({ force: true });
+    expect(forced.fromCache).toBe(false);
+    expect(forced.totals.sessions).toBe(2);
+    expect(forced.totals.imported).toBe(1);
+
+    // Verify WorkBuddy AI official naming
+    expect(HARNESS_METADATA['workbuddy-intl'].shortName).toBe('WorkBuddy AI');
+    expect(HARNESS_METADATA['workbuddy-intl'].name).toBe('WorkBuddy AI');
   });
 });

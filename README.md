@@ -68,7 +68,7 @@
 
 ### 安装插件
 
-可从 [Releases](https://github.com/DDNdles/dsh-session-import/releases) 下载已发布版本。下方命令从源码构建并安装 `0.1.1`：
+可从 [Releases](https://github.com/DDNdles/dsh-session-import/releases) 下载已发布版本。下方命令从源码构建并安装 `0.1.2`：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-session-import.git
@@ -81,7 +81,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.2.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -90,7 +90,7 @@ node scripts/verify-profile.mjs --profile web
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-session-import-0.1.1.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-session-import-0.1.2.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -121,7 +121,7 @@ node scripts/verify-profile.mjs --profile desktop
 | 3 | **Qoder** | `$QODER_CONFIG_DIR` · `~/.qoder/projects` · `~/.qoder-cli/projects` | `*.jsonl`（`workspace-directories` + `runtime-config` + 对话事件） |
 | 4 | **Qoder CN（国内版）** | `$QODER_CN_CONFIG_DIR` · `~/.qoder-cn/projects` | `*.jsonl`（国内版独立目录隔离识别） |
 | 5 | **WorkBuddy（国内版）** | `$WORKBUDDY_CONFIG_DIR` · `$CODEBUDDY_CONFIG_DIR` · `~/.workbuddy` · `~/.codebuddy` | Responses/Claude JSONL + `workbuddy.db` SQLite 混合解析 |
-| 6 | **WorkBuddy 海外版** | `$WORKBUDDY_INTL_CONFIG_DIR` · `~/.workbuddy-ai` · `WorkBuddy International` | Responses/Claude JSONL（提取 `<user_query>` 与 `reasoning`）+ SQLite |
+| 6 | **WorkBuddy 海外版** | `$WORKBUDDY_INTL_CONFIG_DIR` · `~/.workbuddy-ai` · `WorkBuddy AI` | Responses/Claude JSONL（提取 `<user_query>` 与 `reasoning`）+ SQLite |
 | 7 | **Claude Code** | `$CLAUDE_CONFIG_DIR` · `~/.claude/projects` | `*.jsonl` + `sessions-index.json`（自动跳过 sidechain/meta） |
 | 8 | **Pi (`pi-coding-agent`)** | `$PI_CODING_AGENT_DIR` · `~/.pi/agent/sessions` | 树状 `parentId` JSONL（自动沿最新叶子回溯重建主分支） |
 | 9 | **Hermes Agent** | `$HERMES_HOME` · `~/.hermes/state.db` · `~/.hermes/sessions` | SQLite（`sessions` + `messages`）+ JSONL 回退 |

@@ -3,19 +3,16 @@ import {
   Button,
   Checkbox,
   IconCheckCircleOutlineRegular,
-  IconChevronDownOutlineRegular,
   IconFolderCloseRegular,
   IconFolderOpenOutlineRegular,
   IconSearchOutlineRegular,
   IconWarningOutlineRegular,
   Input,
-  Menu,
   Modal,
   Pill,
   SegmentedControl,
   Switch,
   Tag,
-  type MenuItem,
 } from '@deepseek-ai/dsh-client-ui-primitives';
 import {
   DEFAULT_IMPORT_SETTINGS,
@@ -27,12 +24,15 @@ import {
   type ScanSnapshot,
   type SessionListItem,
   type SessionPreviewResult,
-  type TargetMode,
 } from '../core/types.js';
+import { HarnessLogo } from './harness-logos.js';
 import { rpc } from './rpc.js';
 
 type Translator = (key: string, params?: Record<string, unknown>) => string;
 type SortOrder = 'newest' | 'oldest';
+
+// Module-level snapshot cache prevents loading flash when re-opening the Settings panel.
+let cachedClientSnapshot: ScanSnapshot | null = null;
 
 function formatRelativeOrDate(ts: number, locale: string): string {
   if (!Number.isFinite(ts) || ts <= 0) return '—';
@@ -46,9 +46,21 @@ function formatRelativeOrDate(ts: number, locale: string): string {
   }
 }
 
+function formatShortTime(ts: number, locale: string): string {
+  if (!Number.isFinite(ts) || ts <= 0) return '';
+  try {
+    return new Intl.DateTimeFormat(locale || undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(new Date(ts));
+  } catch {
+    return new Date(ts).toISOString().slice(11, 16);
+  }
+}
+
 export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translator }) {
-  const [snapshot, setSnapshot] = useState<ScanSnapshot | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [snapshot, setSnapshot] = useState<ScanSnapshot | null>(() => cachedClientSnapshot);
+  const [loading, setLoading] = useState(() => cachedClientSnapshot === null);
   const [scanning, setScanning] = useState(false);
   const [importing, setImporting] = useState(false);
   const [error, setError] = useState('');
@@ -59,14 +71,18 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
   const [showAllHarnesses, setShowAllHarnesses] = useState(false);
   const [query, setQuery] = useState('');
   const [sortOrder, setSortOrder] = useState<SortOrder>('newest');
-  const [hideImported, setHideImported] = useState(false);
-  const [targetMode, setTargetMode] = useState<TargetMode>('auto');
-  const [targetWorkspaceId, setTargetWorkspaceId] = useState<string>('');
-  const [wsMenuOpen, setWsMenuOpen] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [customPathDrafts, setCustomPathDrafts] = useState<Record<string, string>>({});
+  const [customPathDrafts, setCustomPathDrafts] = useState<Record<string, string>>(() => {
+    const drafts: Record<string, string> = {};
+    if (cachedClientSnapshot) {
+      for (const h of cachedClientSnapshot.harnesses) {
+        drafts[h.id] = h.customPath || '';
+      }
+    }
+    return drafts;
+  });
 
-  // Selection & expansion state
+  // Selection & expansion state (all project folders collapsed by default)
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(() => new Set());
   const [expandedProjects, setExpandedProjects] = useState<Set<string>>(() => new Set());
 
@@ -75,16 +91,18 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
   const [previewData, setPreviewData] = useState<SessionPreviewResult | null>(null);
 
   const sortId = useId();
-  const targetModeId = useId();
   const activeLocale: string = ctx?.locale?.getSnapshot?.()?.active ?? 'zh';
 
   const runScan = useCallback(
-    async (signal?: AbortSignal) => {
-      setScanning(true);
+    async (force = false, signal?: AbortSignal) => {
+      if (force || !cachedClientSnapshot) {
+        setScanning(true);
+      }
       setError('');
       try {
-        const data = await rpc<ScanSnapshot>(ctx, 'scan', {}, signal);
+        const data = await rpc<ScanSnapshot>(ctx, 'scan', force ? { force: true } : {}, signal);
         if (signal?.aborted) return;
+        cachedClientSnapshot = data;
         setSnapshot(data);
         setCustomPathDrafts(() => {
           const drafts: Record<string, string> = {};
@@ -93,10 +111,14 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
           }
           return drafts;
         });
-        setTargetWorkspaceId((prev) => prev || data.workspaces[0]?.id || '');
         setExpandedProjects((prev) => {
-          if (prev.size > 0) return prev;
-          return new Set(data.projects.slice(0, 3).map((p) => p.projectKey));
+          if (prev.size === 0) return prev;
+          const validKeys = new Set(data.projects.map((p) => p.projectKey));
+          const next = new Set<string>();
+          for (const key of prev) {
+            if (validKeys.has(key)) next.add(key);
+          }
+          return next;
         });
       } catch (cause) {
         if (signal?.aborted) return;
@@ -113,12 +135,12 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
 
   useEffect(() => {
     const controller = new AbortController();
-    void runScan(controller.signal);
+    // Uses persistent host scan cache (does not re-scan disk unless never scanned before).
+    void runScan(false, controller.signal);
     return () => controller.abort();
   }, [runScan]);
 
   const settings: ImportSettings = snapshot?.settings ?? DEFAULT_IMPORT_SETTINGS;
-  const workspaces = snapshot?.workspaces ?? [];
   const harnesses = snapshot?.harnesses ?? [];
   const harnessNameMap = useMemo(() => {
     const map = new Map<HarnessId, { shortName: string; accent: string }>();
@@ -147,7 +169,6 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
 
       const sessions = project.sessions.filter((s) => {
         if (activeHarness !== 'all' && s.harnessId !== activeHarness) return false;
-        if (hideImported && s.imported) return false;
         if (!needle || projectMatch) return true;
         return (
           s.title.toLowerCase().includes(needle) ||
@@ -171,7 +192,7 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
 
     out.sort((a, b) => (sortOrder === 'newest' ? b.updatedAt - a.updatedAt : a.updatedAt - b.updatedAt));
     return out;
-  }, [activeHarness, hideImported, query, snapshot, sortOrder]);
+  }, [activeHarness, query, snapshot, sortOrder]);
 
   const visibleSessions = useMemo(
     () => filteredProjects.flatMap((p) => p.sessions),
@@ -226,9 +247,13 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
       setError('');
       try {
         const updated = await rpc<ImportSettings>(ctx, 'updateSettings', patch as Record<string, unknown>);
-        setSnapshot((prev) => (prev ? { ...prev, settings: updated } : prev));
+        setSnapshot((prev) => {
+          const next = prev ? { ...prev, settings: updated } : prev;
+          if (next) cachedClientSnapshot = next;
+          return next;
+        });
         if (rescanAfter) {
-          await runScan();
+          await runScan(true);
         }
       } catch (cause) {
         setError(cause instanceof Error ? cause.message : t('errors.save'));
@@ -260,7 +285,7 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
         if (res.created > 0) {
           setNotice(t('feedback.projectCreated', { count: res.created }));
           await refreshHostCatalogs();
-          await runScan();
+          await runScan(false);
         } else if (res.failed > 0) {
           setError(res.items[0]?.reason || t('errors.import'));
         }
@@ -294,8 +319,8 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
     try {
       const res = await rpc<ImportSelectionResult>(ctx, 'importSelection', {
         items,
-        targetMode,
-        targetWorkspaceId: targetWorkspaceId || null,
+        targetMode: 'auto',
+        targetWorkspaceId: snapshot.workspaces[0]?.id ?? null,
         createMissingWorkspaces: settings.autoCreateWorkspaces,
         includeToolCalls: settings.includeToolCalls,
         includeReasoning: settings.includeReasoning,
@@ -319,7 +344,7 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
 
       setSelectedKeys(new Set());
       await refreshHostCatalogs();
-      await runScan();
+      await runScan(false);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : t('errors.import'));
     } finally {
@@ -337,8 +362,6 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
     settings.titlePrefixMode,
     snapshot,
     t,
-    targetMode,
-    targetWorkspaceId,
   ]);
 
   const handlePreview = useCallback(
@@ -367,22 +390,11 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
     try {
       const res = await rpc<{ removed: number }>(ctx, 'clearImportHistory', {});
       setNotice(t('feedback.historyCleared', { count: res.removed }));
-      await runScan();
+      await runScan(false);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : t('errors.save'));
     }
   }, [ctx, runScan, t]);
-
-  const workspaceMenuItems = useMemo<MenuItem[]>(
-    () =>
-      workspaces.map((ws) => ({
-        id: ws.id,
-        label: `${ws.title} (${ws.path})`,
-      })),
-    [workspaces],
-  );
-
-  const selectedWorkspace = workspaces.find((w) => w.id === targetWorkspaceId) ?? workspaces[0];
 
   const selectedStats = useMemo(() => {
     if (!snapshot || selectedKeys.size === 0) return { sessions: 0, newProjects: 0 };
@@ -396,27 +408,15 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
           hasSelected = true;
         }
       }
-      if (hasSelected && !p.matchedWorkspaceId && p.cwdExists && targetMode === 'auto' && settings.autoCreateWorkspaces) {
+      if (hasSelected && !p.matchedWorkspaceId && p.cwdExists && settings.autoCreateWorkspaces) {
         newProjKeys.add(p.projectKey);
       }
     }
     return { sessions: count, newProjects: newProjKeys.size };
-  }, [selectedKeys, settings.autoCreateWorkspaces, snapshot, targetMode]);
+  }, [selectedKeys, settings.autoCreateWorkspaces, snapshot]);
 
   return (
     <div className="dsi">
-      <header className="dsi-header">
-        <div className="dsi-header-copy">
-          <h2 className="dsi-title">{t('settings.title')}</h2>
-          <p className="dsi-desc">{t('settings.description')}</p>
-        </div>
-        <div className="dsi-header-actions">
-          <Button variant="outline" size="sm" disabled={scanning || importing} onClick={() => void runScan()}>
-            {scanning ? t('actions.scanning') : t('actions.rescan')}
-          </Button>
-        </div>
-      </header>
-
       {error && (
         <div className="dsi-alert dsi-alert--error" role="alert">
           <IconWarningOutlineRegular size={16} aria-hidden />
@@ -458,17 +458,34 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
           <section className="dsi-section">
             <div className="dsi-section-head">
               <span className="dsi-section-title">{t('harnesses.heading')}</span>
-              {hiddenHarnessCount > 0 || showAllHarnesses ? (
+              <div className="dsi-header-actions">
+                {snapshot.scannedAt > 0 && (
+                  <span className="dsi-cache-meta" title={formatRelativeOrDate(snapshot.scannedAt, activeLocale)}>
+                    {snapshot.fromCache
+                      ? t('status.cachedAt', { time: formatShortTime(snapshot.scannedAt, activeLocale) })
+                      : t('status.scannedAt', { time: formatShortTime(snapshot.scannedAt, activeLocale) })}
+                  </span>
+                )}
+                {hiddenHarnessCount > 0 || showAllHarnesses ? (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setShowAllHarnesses((v) => !v)}
+                  >
+                    {showAllHarnesses
+                      ? t('harnesses.showDetectedOnly')
+                      : t('harnesses.showAll', { count: hiddenHarnessCount })}
+                  </Button>
+                ) : null}
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   size="sm"
-                  onClick={() => setShowAllHarnesses((v) => !v)}
+                  disabled={scanning || importing}
+                  onClick={() => void runScan(true)}
                 >
-                  {showAllHarnesses
-                    ? t('harnesses.showDetectedOnly')
-                    : t('harnesses.showAll', { count: hiddenHarnessCount })}
+                  {scanning ? t('actions.scanning') : t('actions.rescan')}
                 </Button>
-              ) : null}
+              </div>
             </div>
             <div className="dsi-pills">
               <Pill
@@ -485,7 +502,7 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
                   title={h.detectedRoots[0] || h.defaultHint}
                   onClick={() => setActiveHarness(h.id)}
                 >
-                  <span className="dsi-harness-dot" style={{ backgroundColor: h.detected ? h.accent : '#9CA3AF' }} />
+                  <HarnessLogo id={h.id} size={15} muted={!h.detected} />
                   {h.shortName}
                   <span className="dsi-pill-count">{h.sessionCount}</span>
                 </Pill>
@@ -522,65 +539,6 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
                   {t('actions.clearSelection')}
                 </Button>
               )}
-            </div>
-
-            <div className="dsi-row">
-              <div className="dsi-row-copy">
-                <span className="dsi-row-title">{t('target.heading')}</span>
-                <span className="dsi-row-hint">
-                  {targetMode === 'auto' ? t('target.autoHint') : t('target.manualHint')}
-                </span>
-              </div>
-              <div className="dsi-header-actions">
-                <SegmentedControl<TargetMode>
-                  id={targetModeId}
-                  label={t('target.heading')}
-                  value={targetMode}
-                  onChange={setTargetMode}
-                  options={[
-                    { value: 'auto', label: t('target.auto') },
-                    { value: 'workspace', label: t('target.manual') },
-                  ]}
-                />
-                {workspaces.length > 0 && (
-                  <Menu
-                    open={wsMenuOpen}
-                    onClose={() => setWsMenuOpen(false)}
-                    portal
-                    align="end"
-                    selectedId={selectedWorkspace?.id}
-                    items={workspaceMenuItems}
-                    onSelect={(id) => {
-                      setWsMenuOpen(false);
-                      setTargetWorkspaceId(id);
-                    }}
-                    anchor={
-                      <button
-                        type="button"
-                        className="dsi-selector"
-                        onClick={() => setWsMenuOpen((o) => !o)}
-                        title={selectedWorkspace?.path}
-                      >
-                        <span className="dsi-selector-label">
-                          {selectedWorkspace ? selectedWorkspace.title : t('target.noWorkspace')}
-                        </span>
-                        <IconChevronDownOutlineRegular size={14} aria-hidden />
-                      </button>
-                    }
-                  />
-                )}
-              </div>
-            </div>
-
-            <div className="dsi-row dsi-row-border">
-              <div className="dsi-row-copy">
-                <span className="dsi-row-title">{t('options.hideImported')}</span>
-              </div>
-              <Switch
-                checked={hideImported}
-                onChange={setHideImported}
-                label={t('options.hideImported')}
-              />
             </div>
           </section>
 
@@ -673,7 +631,12 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
                                 />
                                 <div className="dsi-session-main">
                                   <div className="dsi-session-title-row">
-                                    <Tag tone="outline">{hInfo?.shortName ?? session.harnessId}</Tag>
+                                    <Tag tone="outline">
+                                      <span className="dsi-session-harness-tag">
+                                        <HarnessLogo id={session.harnessId} size={13} />
+                                        {hInfo?.shortName ?? session.harnessId}
+                                      </span>
+                                    </Tag>
                                     <span className="dsi-session-title" title={session.title}>
                                       {session.title}
                                     </span>
@@ -795,7 +758,10 @@ export function SessionImportSettingsSection({ ctx, t }: { ctx: any; t: Translat
                 </div>
                 {harnesses.map((h) => (
                   <div className="dsi-path-row" key={h.id}>
-                    <span className="dsi-path-label">{h.shortName}</span>
+                    <span className="dsi-path-label">
+                      <HarnessLogo id={h.id} size={15} muted={!h.detected} />
+                      <span>{h.shortName}</span>
+                    </span>
                     <Input
                       value={customPathDrafts[h.id] ?? ''}
                       placeholder={h.defaultHint}

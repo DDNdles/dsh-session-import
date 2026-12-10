@@ -77,8 +77,8 @@ export const HARNESS_METADATA: Readonly<Record<HarnessId, HarnessMetadata>> = {
   },
   'workbuddy-intl': {
     id: 'workbuddy-intl',
-    name: 'WorkBuddy International',
-    shortName: 'WorkBuddy Intl',
+    name: 'WorkBuddy AI',
+    shortName: 'WorkBuddy AI',
     category: 'desktop',
     envVars: ['WORKBUDDY_INTL_CONFIG_DIR'],
     defaultHint: '~/.workbuddy-ai',
@@ -283,6 +283,7 @@ export interface ImportRecord {
 
 export interface ScanSnapshot {
   readonly scannedAt: number;
+  readonly fromCache?: boolean;
   readonly harnesses: readonly HarnessScanSummary[];
   readonly projects: readonly ProjectGroupItem[];
   readonly workspaces: readonly DshWorkspaceSummary[];

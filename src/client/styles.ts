@@ -20,49 +20,26 @@ export const SESSION_IMPORT_CSS = `
   box-sizing: border-box;
 }
 
-.dsi-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
-}
-
-.dsi-header-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.dsi-title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 24px;
-  color: var(--dsw-alias-label-primary);
-}
-
-.dsi-desc {
-  margin: 0;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--dsw-alias-label-secondary);
-}
-
 .dsi-header-actions {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.dsi-cache-meta {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
 .dsi-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  padding: 14px 0;
+  padding: 2px 0 14px;
   border-bottom: 0.5px solid var(--dsw-alias-border-l2);
 }
 
@@ -142,13 +119,26 @@ export const SESSION_IMPORT_CSS = `
   gap: 6px;
 }
 
-.dsi-harness-dot {
+.dsi-harness-logo {
   display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  margin-right: 6px;
   flex-shrink: 0;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.dsi-harness-logo--muted {
+  opacity: 0.48;
+  filter: grayscale(0.75);
+}
+
+.dsi-session-harness-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dsi-session-harness-tag .dsi-harness-logo {
+  margin-right: 0;
 }
 
 .dsi-pill-count {
@@ -197,35 +187,6 @@ export const SESSION_IMPORT_CSS = `
   font-size: 12px;
   line-height: 18px;
   color: var(--dsw-alias-label-secondary);
-}
-
-.dsi-selector {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  height: 34px;
-  padding: 0 12px;
-  border: none;
-  border-radius: var(--dsw-radius-md);
-  background: var(--dsw-alias-bg-module-platform);
-  font: inherit;
-  font-size: 13px;
-  color: var(--dsw-alias-label-primary);
-  cursor: pointer;
-  white-space: nowrap;
-  max-width: 280px;
-  transition: background-color 140ms ease;
-}
-
-.dsi-selector:hover:not(:disabled) {
-  background: var(--dsw-alias-interactive-bg-hover);
-}
-
-.dsi-selector-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .dsi-projects {
@@ -426,9 +387,16 @@ export const SESSION_IMPORT_CSS = `
 }
 
 .dsi-path-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 13px;
   font-weight: 500;
   color: var(--dsw-alias-label-primary);
+}
+
+.dsi-path-label .dsi-harness-logo {
+  margin-right: 0;
 }
 
 .dsi-preview-list {

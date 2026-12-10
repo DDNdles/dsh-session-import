@@ -16,6 +16,7 @@ import {
   type DiscoveredSessionRecord,
   type DshWorkspaceSummary,
   type HarnessAdapterContext,
+  type HarnessAdapterScanResult,
   type HarnessId,
   type HarnessScanSummary,
   type ImportedSessionOutcome,
@@ -36,11 +37,12 @@ import type {
   HostWorkspace,
   HostWorkspaceRegistry,
 } from './dsh.d.ts';
-import type { ImportSettingsStore, ImportStateStore } from './storage.js';
+import type { ImportSettingsStore, ImportStateStore, PersistedScanCache, ScanCacheStore } from './storage.js';
 
 export interface SessionImportServiceDeps {
   readonly settingsStore: ImportSettingsStore;
   readonly stateStore: ImportStateStore;
+  readonly scanCacheStore?: ScanCacheStore;
   readonly getPersistence: () => HostSessionPersistence | undefined;
   readonly getWorkspaceRegistry: () => HostWorkspaceRegistry | undefined;
   readonly getProjectionCache?: () => HostSessionProjectionCache | undefined;
@@ -51,8 +53,19 @@ export interface SessionImportServiceDeps {
 
 const PREVIEW_MESSAGE_LIMIT = 80;
 
+function customPathsEqual(
+  a: Readonly<Partial<Record<HarnessId, string>>>,
+  b: Readonly<Partial<Record<HarnessId, string>>>,
+): boolean {
+  for (const id of ALL_HARNESS_IDS) {
+    if ((a[id] ?? '').trim() !== (b[id] ?? '').trim()) return false;
+  }
+  return true;
+}
+
 export class SessionImportService {
   private readonly discoveredByKey = new Map<string, DiscoveredSessionRecord>();
+  private scanCache: PersistedScanCache | null = null;
   private lastScanAt = 0;
   private importing = false;
 
@@ -92,7 +105,13 @@ export class SessionImportService {
   }
 
   async updateSettings(patch: Partial<ImportSettings>): Promise<ImportSettings> {
-    return this.deps.settingsStore.update(patch);
+    const prev = await this.deps.settingsStore.load();
+    const next = await this.deps.settingsStore.update(patch);
+    if (!customPathsEqual(prev.customPaths, next.customPaths)) {
+      this.scanCache = null;
+      await this.deps.scanCacheStore?.clear();
+    }
+    return next;
   }
 
   async clearImportHistory(sourceKeys?: readonly string[]): Promise<{ removed: number }> {
@@ -100,7 +119,22 @@ export class SessionImportService {
     return { removed };
   }
 
-  async scan(options?: { readonly harnesses?: readonly HarnessId[] }): Promise<ScanSnapshot> {
+  private async getValidCache(settings: ImportSettings): Promise<PersistedScanCache | null> {
+    if (!this.scanCache && this.deps.scanCacheStore) {
+      this.scanCache = await this.deps.scanCacheStore.load();
+    }
+    if (!this.scanCache) return null;
+    if (!customPathsEqual(this.scanCache.customPaths, settings.customPaths)) {
+      return null;
+    }
+    const hasAll = ALL_HARNESS_IDS.every((id) => this.scanCache!.results[id] !== undefined);
+    return hasAll ? this.scanCache : null;
+  }
+
+  async scan(options?: {
+    readonly harnesses?: readonly HarnessId[];
+    readonly force?: boolean;
+  }): Promise<ScanSnapshot> {
     const settings = await this.deps.settingsStore.load();
     const importedMap = await this.deps.stateStore.getAll();
     const workspaces = this.listWorkspaces();
@@ -110,31 +144,84 @@ export class SessionImportService {
       options?.harnesses && options.harnesses.length > 0
         ? options.harnesses.filter((id): id is HarnessId => ALL_HARNESS_IDS.includes(id))
         : ALL_HARNESS_IDS;
+    const isFullScan = targetIds.length === ALL_HARNESS_IDS.length;
 
-    const scanResults = await Promise.all(
-      targetIds.map(async (id) => {
-        const adapter = getAdapter(id);
-        const ctx = this.buildAdapterContext(id, settings);
-        try {
-          const result = await adapter.scan(ctx);
-          return { id, result };
-        } catch (error) {
-          const message = error instanceof Error ? error.message : String(error);
-          this.deps.warn?.(`dsh-session-import: scan failed for ${id}: ${message}`);
-          return {
-            id,
-            result: {
-              detected: false,
-              detectedRoots: [],
-              sessions: [],
-              warning: message,
-            },
-          };
+    let scanResults: Array<{ id: HarnessId; result: HarnessAdapterScanResult }>;
+    let scannedAt: number;
+    let fromCache = false;
+
+    const cached = !options?.force && isFullScan ? await this.getValidCache(settings) : null;
+    if (cached) {
+      fromCache = true;
+      scannedAt = cached.scannedAt;
+      scanResults = ALL_HARNESS_IDS.map((id) => ({
+        id,
+        result: cached.results[id] ?? { detected: false, detectedRoots: [], sessions: [] },
+      }));
+    } else {
+      scanResults = await Promise.all(
+        targetIds.map(async (id) => {
+          const adapter = getAdapter(id);
+          const ctx = this.buildAdapterContext(id, settings);
+          try {
+            const result = await adapter.scan(ctx);
+            return { id, result };
+          } catch (error) {
+            const message = error instanceof Error ? error.message : String(error);
+            this.deps.warn?.(`dsh-session-import: scan failed for ${id}: ${message}`);
+            return {
+              id,
+              result: {
+                detected: false,
+                detectedRoots: [],
+                sessions: [],
+                warning: message,
+              },
+            };
+          }
+        }),
+      );
+      scannedAt = Date.now();
+
+      if (isFullScan) {
+        const resultsRecord: Partial<Record<HarnessId, HarnessAdapterScanResult>> = {};
+        for (const { id, result } of scanResults) {
+          resultsRecord[id] = result;
         }
-      }),
-    );
+        const nextCache: PersistedScanCache = {
+          version: 1,
+          scannedAt,
+          customPaths: { ...settings.customPaths },
+          results: resultsRecord,
+        };
+        this.scanCache = nextCache;
+        try {
+          await this.deps.scanCacheStore?.save(nextCache);
+        } catch (error) {
+          this.deps.warn?.(
+            `dsh-session-import: failed to persist scan cache: ${error instanceof Error ? error.message : String(error)}`,
+          );
+        }
+      } else if (this.scanCache && customPathsEqual(this.scanCache.customPaths, settings.customPaths)) {
+        const mergedResults: Partial<Record<HarnessId, HarnessAdapterScanResult>> = { ...this.scanCache.results };
+        for (const { id, result } of scanResults) {
+          mergedResults[id] = result;
+        }
+        const updatedCache: PersistedScanCache = {
+          ...this.scanCache,
+          scannedAt,
+          results: mergedResults,
+        };
+        this.scanCache = updatedCache;
+        try {
+          await this.deps.scanCacheStore?.save(updatedCache);
+        } catch {
+          // ignore cache save failure
+        }
+      }
+    }
 
-    if (targetIds.length === ALL_HARNESS_IDS.length) {
+    if (isFullScan) {
       this.discoveredByKey.clear();
     }
 
@@ -249,9 +336,10 @@ export class SessionImportService {
       return ALL_HARNESS_IDS.indexOf(a.id) - ALL_HARNESS_IDS.indexOf(b.id);
     });
 
-    this.lastScanAt = Date.now();
+    this.lastScanAt = scannedAt;
     return {
       scannedAt: this.lastScanAt,
+      fromCache,
       harnesses: harnessSummaries,
       projects,
       workspaces: workspaceSummaries,

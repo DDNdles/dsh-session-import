@@ -63,7 +63,7 @@ A **multi-harness local session and project migration plugin** for **DeepSeek Ha
 - **DeepSeek Harness**: `>= 0.2.2-rc.1 < 0.3.0` (CLI, Web, and Desktop)
 - **Node.js**: `>= 24.0.0` (built-in ESM & `node:sqlite`)
 
-### Build & Install (`0.1.1`)
+### Build & Install (`0.1.2`)
 
 ```bash
 git clone https://github.com/DDNdles/dsh-session-import.git
@@ -76,7 +76,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **CLI / Web profile:**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.2.tgz
 node scripts/verify-profile.mjs --profile web
 ```
 
@@ -85,7 +85,7 @@ node scripts/verify-profile.mjs --profile web
 Install the `.tgz` from **Settings → Plugins → Install from file**, or run:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-session-import-0.1.1.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-session-import-0.1.2.tgz"
 node scripts/verify-profile.mjs --profile desktop
 ```
 
@@ -94,7 +94,7 @@ node scripts/verify-profile.mjs --profile desktop
 ## Supported Harnesses & UI
 
 Supports all 14 coding harnesses out of the box with environment-variable and custom-directory overrides:
-**Codex**, **ZCode**, **Qoder**, **Qoder CN**, **WorkBuddy (Domestic)**, **WorkBuddy International**, **Claude Code**, **Pi (`pi-coding-agent`)**, **Hermes Agent**, **Antigravity**, **Cursor**, **OpenCode**, **Kiro**, and **Kimi Code**.
+**Codex**, **ZCode**, **Qoder**, **Qoder CN**, **WorkBuddy (Domestic)**, **WorkBuddy AI**, **Claude Code**, **Pi (`pi-coding-agent`)**, **Hermes Agent**, **Antigravity**, **Cursor**, **OpenCode**, **Kiro**, and **Kimi Code**.
 
 <img alt="04" src="../assets/route-04.svg" width="100%" />
 

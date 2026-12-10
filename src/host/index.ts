@@ -9,7 +9,7 @@ import type {
 } from './dsh.d.ts';
 import { SessionImportRpcService } from './rpc.js';
 import { SessionImportService } from './service.js';
-import { ImportSettingsStore, ImportStateStore } from './storage.js';
+import { ImportSettingsStore, ImportStateStore, ScanCacheStore } from './storage.js';
 
 export const name = 'dsh-session-import';
 export const inject = ['typertGateway'];
@@ -30,10 +30,12 @@ export function apply(ctx: any, config: Config = {}): void {
 
   const settingsStore = new ImportSettingsStore(dataDir);
   const stateStore = new ImportStateStore(dataDir);
+  const scanCacheStore = new ScanCacheStore(dataDir);
 
   const service = new SessionImportService({
     settingsStore,
     stateStore,
+    scanCacheStore,
     getPersistence: () => ctx.get?.('sessionPersistence') as HostSessionPersistence | undefined,
     getWorkspaceRegistry: () => ctx.get?.('workspaceRegistry') as HostWorkspaceRegistry | undefined,
     getProjectionCache: () => ctx.get?.('sessionProjectionCache') as HostSessionProjectionCache | undefined,
@@ -46,5 +48,5 @@ export function apply(ctx: any, config: Config = {}): void {
 }
 
 export { SessionImportService } from './service.js';
-export { ImportSettingsStore, ImportStateStore, sanitizeImportSettings } from './storage.js';
+export { ImportSettingsStore, ImportStateStore, ScanCacheStore, sanitizeImportSettings } from './storage.js';
 export { SessionImportRpcService } from './rpc.js';

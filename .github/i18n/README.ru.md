@@ -16,13 +16,13 @@
 </p>
 </div>
 
-Плагин **миграции локальных сессий и проектов из других Harness** для **DeepSeek Harness (DSH)** (в стиле ZCode). Автоматически сканирует в режиме только для чтения **14 инструментов** (Codex, ZCode, Qoder, Qoder CN, WorkBuddy, WorkBuddy International, Claude Code, Pi, Hermes, Antigravity, Cursor, OpenCode, Kiro, Kimi Code) в разделе **Настройки → Импорт сессий** и переносит выбранные диалоги и проекты в нативные сессии DSH v4.
+Плагин **миграции локальных сессий и проектов из других Harness** для **DeepSeek Harness (DSH)** (в стиле ZCode). Автоматически сканирует в режиме только для чтения **14 инструментов** (Codex, ZCode, Qoder, Qoder CN, WorkBuddy, WorkBuddy AI, Claude Code, Pi, Hermes, Antigravity, Cursor, OpenCode, Kiro, Kimi Code) в разделе **Настройки → Импорт сессий** и переносит выбранные диалоги и проекты в нативные сессии DSH v4.
 
 <p align="center">
   <img alt="Session Import Preview" src="../../docs/preview.svg" width="100%" />
 </p>
 
-## Установка (`0.1.1`)
+## Установка (`0.1.2`)
 
 ```bash
 git clone https://github.com/DDNdles/dsh-session-import.git
@@ -30,5 +30,5 @@ cd dsh-session-import
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.2.tgz
 ```
