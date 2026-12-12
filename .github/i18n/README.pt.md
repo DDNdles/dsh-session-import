@@ -24,11 +24,21 @@ Plugin de **migração local de sessões e projetos multi-Harness** para **DeepS
 
 ## Instalação (`0.1.6`)
 
+Instale diretamente pelo npm ([`@ddnoodles/dsh-session-import`](https://www.npmjs.com/package/@ddnoodles/dsh-session-import)):
+
+```bash
+# Perfil CLI / Web
+dsh plugin --profile web add @ddnoodles/dsh-session-import
+
+# Perfil Desktop (após fechar o Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-session-import
+```
+
 ```bash
 git clone https://github.com/DDNdles/dsh-session-import.git
 cd dsh-session-import
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.6.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-session-import-0.1.7.tgz
 ```

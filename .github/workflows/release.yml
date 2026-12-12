@@ -4,7 +4,13 @@ on:
   push:
     tags:
       - 'v*'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Optional version bump before release (none | patch | minor | major | x.y.z)'
+        required: false
+        default: 'none'
+        type: string
 
 permissions:
   contents: write
@@ -23,6 +29,15 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Optional version bump (package, READMEs, Hero & Preview SVGs)
+        id: bump
+        if: github.event_name == 'workflow_dispatch' && inputs.bump != '' && inputs.bump != 'none'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          NEW_VERSION="$(node scripts/bump-version.mjs "${{ inputs.bump }}" --json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).newVersion")"
+          echo "version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
+          echo "bumped=true" >> "$GITHUB_OUTPUT"
       - name: Read package metadata
         id: meta
         run: |
@@ -44,6 +59,19 @@ jobs:
       - name: Run verification
         run: npm run verify
 
+      - name: Commit bumped version, push main and tag
+        if: steps.bump.outputs.bumped == 'true'
+        run: |
+          NEW_VERSION="${{ steps.bump.outputs.version }}"
+          git add package.json README.md .github/assets/ docs/
+          [ -f package-lock.json ] && git add package-lock.json || true
+          [ -d .github/i18n ] && git add .github/i18n/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): v${NEW_VERSION}"
+            git push origin "HEAD:main"
+          fi
+          git tag -f "v${NEW_VERSION}"
+          git push origin "refs/tags/v${NEW_VERSION}"
       - name: Pack release tarball and checksums
         run: |
           mkdir -p release

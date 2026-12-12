@@ -24,11 +24,21 @@
 
 ## Установка (`0.1.6`)
 
+Установите напрямую из npm ([`@ddnoodles/dsh-session-import`](https://www.npmjs.com/package/@ddnoodles/dsh-session-import)):
+
+```bash
+# Профиль CLI / Web
+dsh plugin --profile web add @ddnoodles/dsh-session-import
+
+# Профиль Desktop (после закрытия Desktop)
+dsh plugin --profile desktop add @ddnoodles/dsh-session-import
+```
+
 ```bash
 git clone https://github.com/DDNdles/dsh-session-import.git
 cd dsh-session-import
 npm install
 node scripts/verify.mjs
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-session-import-0.1.6.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/ddnoodles-dsh-session-import-0.1.7.tgz
 ```
